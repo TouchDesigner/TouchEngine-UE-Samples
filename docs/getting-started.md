@@ -1,72 +1,79 @@
-## Getting started
+# Getting started
 
-The TouchEngine plugin is referenced using a git submodule, clone using 
+## Clone the repository
 
-`git clone --branch UE5.9-Release --recurse https://github.com/TouchDesigner/TouchEngine-UE-Samples.git`
+The TouchEngine plugin is included as a Git submodule in `Plugins/TouchEngine`. Clone with `--recurse-submodules` so that it is downloaded too:
 
-Where `UE5.9-Release` can be replaced by a branch you wish to clone and checkout, if different than the main release branch.
-
-Where `https://github.com/TouchDesigner/TouchEngine-UE-Samples.git` can be replaced by the SSH URL.
-
-When pulling updates, don't forget to do a submodule update to get the latest TouchEngine For UE Plugin version using
-
-`git submodule update`
-
-### Build plugin from repository and submodules
-
-*Scroll down to the next section if you want to use prebuilt binaries.*
-
-On your first use of the project, or if you just pulled changes from the repository, you might be required  to recompile the plugin binaries for your own hardware.
-
-There is two ways you can get started compiling the latest source files, using a **batch script** OR using **Visual Studio**:
-
-#### Using batch script
-
-You can execute a .bat file with the following script
 ```
-call "[UE Install Location]\Engine\Build\BatchFiles\RunUAT.bat" BuildPlugin -Plugin=[Example Project Install Location]\Plugins\TouchEngine\TouchEngine.uplugin -Package=[Build Destination Location]\TouchEngine -Rocket
+git clone --branch UE5.9-Release --recurse-submodules https://github.com/TouchDesigner/TouchEngine-UE-Samples.git
 ```
 
-Where
+- Replace `UE5.9-Release` with another branch if you need a different engine version.
+- You can use the SSH URL of the repository instead.
 
-- `UE Install Location` is the root folder of your Unreal Engine installation. It should be similar to `C:/Program Files/Epic Games/UE_5.9/` if you are using default locations.
-> ⚠️ Verify the UE install path. If you are in UE 5.9 the folder should be named `UE_5.9`.
-- `Example Project Install Location` is the path to the local copy of this repository on your computer.
-- `Build Destination Location` is the path to the folder where the compiled binaries will be moved.
+> 💡 A ZIP downloaded from GitHub's **Code** button doesn't include the submodule: `Plugins/TouchEngine` is empty. In that case, [use a release of the plugin](#option-c-use-a-release-of-the-plugin).
 
-#### Using Visual Studio
+## Build the project and the plugin
 
-Follow the steps below to build from Visual Studio:
+The repository doesn't contain compiled binaries. Choose one of these options.
 
-1. Right click `TouchEngineUESamp.uproject`
-2. Select Generate `Visual Studio project files` ![Generate VS project files](assets/ueSamples01.png?raw=true "Generate VS project files")
-3. Launch the Visual Studio Solution `TouchEngineUESamp.sln` in Visual Studio 2026 (recommended) or Visual Studio 2022 17.14 or newer
-4. In Visual Studio, right click the project `TouchEngineUESamp` and `Set as startup project`, it should appear in **Bold**.
-![Set startup project](assets/ueSamples_startup.png?raw=true "Set startup project")
-5. At the top of Visual Studio, you should see two drop down menus, set the configuration to `Development Editor` and the target platform to be `Win64`.
-![Set configuration](assets/ueSamples_configuration.png?raw=true "Set configuration")
-6. In Visual Studio, right click the solution and click on `Rebuild solution`.
-![Rebuild solution](assets/ueSamples02.png?raw=true "Rebuild solution")
-7. It could take a few minutes. Grab a cup of coffee.
-8. Launch `TouchEngineUESamp.uproject` in Unreal Engine 5.9.x
+### Option A: let Unreal build it
 
-### Use release version
+Requires Visual Studio 2026 (recommended), or Visual Studio 2022 17.14 or newer, with the "Game development with C++" workload.
 
-After cloning or downloading the archive of this repository, unzip and go to its root.
+1. Double-click `TouchEngineUESamp.uproject`.
+2. Unreal reports that modules are missing or were built with a different engine version, and offers to rebuild them. Click **Yes**.
+3. The first build takes a few minutes. The editor opens when it's done.
 
-1. Go to the [release page](https://github.com/TouchDesigner/TouchEngine-UE/releases) and download the latest release zip file.
-2. In the TouchEngine-UE Samples folder, unzip the downloaded file in `Plugins/`.
-3. A folder named TouchEngine should now be here with a structure similar to the one in the following screenshot. ![Plugin folder structure](assets/ueSamples03.png?raw=true "Plugin folder structure")
-4. Launch `TouchEngineUESamp.uproject` in Unreal Engine 5.9.x
+### Option B: build from Visual Studio
 
-### Packaging the sample project faster
+Use this if you want to debug, or if Option A fails and you want to see the build errors.
 
-When packaging this sample project, you can save time by disabling targeted RHIs that are not needed by the samples.
+1. Right-click `TouchEngineUESamp.uproject` and select **Generate Visual Studio project files**.
 
-In Project Settings, uncheck the following options:
+   ![Generate Visual Studio project files](assets/ueSamples01.png?raw=true "Generate Visual Studio project files")
 
-- `Platforms -> Windows -> D3D11 Targeted Shader Formats`
-- `Platforms -> Windows -> Vulkan Targeted Shader Formats (SM5)`
-- `Platforms -> Windows -> Vulkan Targeted Shader Formats (SM6)`
+2. Open the generated `TouchEngineUESamp.sln` in Visual Studio 2026 (recommended), or Visual Studio 2022 17.14 or newer.
+3. In the Solution Explorer, right-click the `TouchEngineUESamp` project and select **Set as Startup Project**. It appears in bold.
 
-This reduces unnecessary shader compilation and can noticeably shorten packaging time for the sample project.
+   ![Set as Startup Project](assets/ueSamples_startup.png?raw=true "Set as Startup Project")
+
+4. In the toolbar, set the configuration to `Development Editor` and the platform to `Win64`.
+
+   ![Configuration and platform](assets/ueSamples_configuration.png?raw=true "Configuration and platform")
+
+5. Right-click the solution and select **Rebuild Solution**. It can take a few minutes.
+
+   ![Rebuild Solution](assets/ueSamples02.png?raw=true "Rebuild Solution")
+
+6. Open `TouchEngineUESamp.uproject` in Unreal Engine 5.9, or start it from Visual Studio.
+
+### Option C: use a release of the plugin
+
+The project still has its own C++ code, so Unreal builds that part on first launch (see Option A), but the plugin itself comes prebuilt.
+
+1. Download the latest `TouchEngine-UE_<version>.zip` for your engine version from the [plugin's Releases page](https://github.com/TouchDesigner/TouchEngine-UE/releases).
+2. Delete the contents of `Plugins/TouchEngine`, then unzip the archive into `Plugins`. The result must be `Plugins/TouchEngine/TouchEngine.uplugin`, with a structure similar to this screenshot:
+
+   ![Plugin folder structure](assets/ueSamples03.png?raw=true "Plugin folder structure")
+
+3. Open `TouchEngineUESamp.uproject` in Unreal Engine 5.9.
+
+## Update
+
+```
+git pull
+git submodule update --init --recursive
+```
+
+The second command moves the plugin to the version the samples expect. If you built the plugin yourself, rebuild after updating (Option A or B). If you get errors at startup, see the [FAQ](FAQ.md).
+
+## Package the project
+
+Before packaging, follow the plugin's [packaging checklist](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/packaging.md). This project already lists its `.tox` folder in **Additional Non-Asset Directories to Copy**.
+
+To package faster, uncheck the shader formats the samples don't use, in **Project Settings > Platforms > Windows**:
+
+- `D3D11 Targeted Shader Formats`
+- `Vulkan Targeted Shader Formats (SM5)`
+- `Vulkan Targeted Shader Formats (SM6)`

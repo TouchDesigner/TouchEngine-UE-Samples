@@ -1,51 +1,71 @@
 # FAQ
 
-If errors occur the Message Log window should pop up automatically. However if it does not then you can manually open it via Windows->Developer Tools->Message Log.
+This page covers the sample project. For questions about the plugin itself, see the [plugin FAQ](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/FAQ.md).
 
-## The Unreal related options are missing from the context menu when right clicking the Unreal project file, what should I do ?
+> 💡 When something goes wrong, check the **Message Log** first (**Window > Developer Tools > Message Log**, category **TouchEngine**). It usually opens by itself when an error occurs. The **Output Log** has more detail.
 
-This seems to be an install bug, we encountered it on our end as well. With luck, the Epic Games Launcher will show up with a message mentioning to "Fix the project files", clicking "Fix now" should solve the issue. If the message doesn't show up, another solution is to open your project using right click -> Open with... and open the project with the `UnrealVersionSelector.exe` located in your Epic Games Launcher install folder (by default, `C:\Program Files (x86)\Epic Games\Launcher\Engine\Binaries\Win64`)
+## Opening and building
 
-## I am getting an error mentioning map/lighting, what should I do ?
+### The Unreal options are missing from the context menu when I right-click the `.uproject` file
 
-Rebuild the map/lighting to fix the error that comes up when loading the project.
+This happens when the file association is broken. The Epic Games Launcher may show a "Fix the project files" message: click **Fix now**.
 
-## The examples seem to load forever, what should I do ?
+If it doesn't, right-click the `.uproject` file, select **Open with...**, and pick `UnrealVersionSelector.exe` from the Epic Games Launcher install folder (by default `C:\Program Files (x86)\Epic Games\Launcher\Engine\Binaries\Win64`).
 
-It can take about 5-10 seconds (subject to change based on hardware) for the subprocess to boot and TouchEngine to load the .tox within Unreal Engine.
+### The project doesn't build
 
-## I just pulled the git repository and got some updates, my project is now starting with a lot of errors, what should I do ?
+The samples project contains C++ code, so it needs the same tools as any C++ Unreal project. Unreal usually says which tool or version is missing. The most common one is Visual Studio: use Visual Studio 2026 (recommended), or Visual Studio 2022 17.14 or newer, with the "Game development with C++" workload. Download it from https://visualstudio.microsoft.com/downloads/.
 
-If you had compiled the plugin manually, chances are that it is now using an older version of the plugin while they are potentially new features in the Unreal Engine project. You can either grab the latest plugin version on our release page in the plugin repository, or re-compile manually the plugin.
+If Unreal only says that the build failed, build from Visual Studio to see the errors (see [Option B](getting-started.md#option-b-build-from-visual-studio)).
 
-If you don't use Visual Studio, delete the binaries from `Plugins\TouchEngine\Binaries\Win64` and Unreal Engine should re-compile the plugin for you at startup.
+### `Plugins/TouchEngine` is empty
 
-## I see multiple TouchEngine.exe processes in my task manager while nothing is running, what should I do ?
+You downloaded a ZIP from GitHub, or cloned without `--recurse-submodules`. Either run this in the repository folder:
 
-When Unreal is started and the TouchEngine plugin is loaded, it is normal to occasionally see instances of TouchEngine appear in your task manager even if you didn't hit Play in your Unreal Engine project. If a crash occurs, it can happen that some TouchEngine processes are still running, in which case you should terminate them.
+```
+git submodule update --init --recursive
+```
 
-## I can't run the project, it doesn't want to build, what should I do ?
+or install a release of the plugin (see [Option C](getting-started.md#option-c-use-a-release-of-the-plugin)).
 
-Remember that you are now working in a game engine and that they are prerequisites to game development being applied. In most cases, you will need all the tools required for an Unreal project to compile, with specific versions. 
+### I pulled the latest changes and now the project starts with errors
 
-Unreal usually points which version and which tool you are missing. Those should includes (and are not limited to): Visual Studio Build Tools (2026 recommended, or 2022 17.14 or newer for Unreal Engine 5.9), .Net Framework, .Net Core Runtime... etc. 
+The plugin binaries you have are probably older than what the samples expect. Run:
 
-The most common one that users might be missing are the Visual Studio Build Tools, available here: https://visualstudio.microsoft.com/downloads/
+```
+git submodule update --init --recursive
+```
 
-## I package a project making use of the TouchEngine Plugin but none of my .tox assets come with it.
+Then rebuild:
 
-You need to add the tox files folder to the "Additional Non-Asset Directories" the project settings. The sample project has it added already.
+- If you let Unreal build the plugin, delete `Plugins\TouchEngine\Binaries\Win64` and `Plugins\TouchEngine\Intermediate`, then open the project. Unreal rebuilds the plugin.
+- If you build from Visual Studio, rebuild the solution.
+- If you use a release of the plugin, download the latest one.
+
+### I get an error about the map or lighting when the project opens
+
+Rebuild the lighting: **Build > Build Lighting Only**.
+
+## Running the samples
+
+### The samples seem to load forever
+
+Loading takes a few seconds: TouchEngine starts a separate process, then loads the `.tox`. Expect around 5 to 10 seconds, depending on your hardware. If it never finishes, check the Message Log and the plugin's [Loading .tox files](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/FAQ.md#loading-tox-files) questions.
+
+### I see several TouchEngine.exe processes in the Task Manager
+
+That's expected. Each TouchEngine component runs its own TouchEngine process, and the editor also starts some to read a `.tox` and show its parameters, even when you aren't playing.
+
+If Unreal crashes, some TouchEngine processes can be left running. End them from the Task Manager.
+
+## Packaging
+
+### My packaged project has no `.tox` files
+
+The `.tox` files aren't Unreal assets, so they must be listed in **Project Settings > Packaging > Additional Non-Asset Directories to Copy**. The sample project already lists `TouchEngineSample/ToxAssets`. If you copy samples into your own project, add your `.tox` folder there too.
 
 ![Additional Non-Asset Directories To Copy](assets/additional_non_assets_dir.png?raw=true "Additional Non-Asset Directories To Copy")
 
-## Packaging the sample project takes a long time, what should I do ?
+### Packaging the samples takes a long time
 
-If you are packaging this sample project, you can reduce packaging time by disabling targeted RHIs that are not used by the samples.
-
-In Project Settings, uncheck the following options:
-
-- `Platforms -> Windows -> D3D11 Targeted Shader Formats`
-- `Platforms -> Windows -> Vulkan Targeted Shader Formats (SM5)`
-- `Platforms -> Windows -> Vulkan Targeted Shader Formats (SM6)`
-
-This avoids compiling unnecessary shader permutations and can speed up packaging significantly.
+Uncheck the shader formats the samples don't use. See [Package the project](getting-started.md#package-the-project).

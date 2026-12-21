@@ -4,38 +4,41 @@
 * **Current TouchEngine version:** `2025.33550+`
 * **Current Plugin version:** `1.9.0`
 
-The TouchEngine Plugin currently supports Custom Parameters, CHOP input/output, TOP input/output and DAT input/output.
+This Unreal project contains commented examples for the TouchEngine for UE plugin: custom parameters, CHOP, TOP and DAT inputs and outputs, sync modes, and Niagara.
 
-> 💡 This repository is covering the sample project and examples, for a complete documentation of the TouchEngine For UE Plugin, follow [this link 🔗](https://github.com/TouchDesigner/TouchEngine-UE/).
+> 💡 This repository covers the sample project. The plugin itself and its full documentation are in the [TouchEngine-UE repository](https://github.com/TouchDesigner/TouchEngine-UE/).
 
-* [Getting Started](docs/getting-started.md)
-* [Samples Documentation](docs/samples.md)
+## Requirements
+
+The same as the plugin: TouchDesigner installed with a paid license, Unreal Engine 5.9 on Windows, and DirectX 12. See the [plugin requirements](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/install.md#requirements).
+
+This is a C++ project, so you also need Visual Studio 2026 (recommended), or Visual Studio 2022 17.14 or newer, to build it.
+
+## Quick start
+
+1. Clone the repository with its submodule, which contains the plugin:
+
+   ```
+   git clone --branch UE5.9-Release --recurse-submodules https://github.com/TouchDesigner/TouchEngine-UE-Samples.git
+   ```
+
+2. Open `TouchEngineUESamp.uproject` and accept when Unreal offers to rebuild the missing modules.
+3. The sample level opens automatically. Press Play and walk up to a sample.
+
+The [Getting Started](docs/getting-started.md) page covers the other ways to build or install the plugin, and updating.
+
+## Documentation
+
+* [Getting Started](docs/getting-started.md): clone, build and update the project.
+* [Samples Documentation](docs/samples.md): what each sample shows, and where to find its `.tox` and Blueprint.
 * [FAQ](docs/FAQ.md)
 
-## Samples
-
-Open the Level Blueprint to see the network of operations used to run TouchEngine.
-
-For a detailed walkthrough of the samples, [go here 🔗](docs/samples.md).
+For the plugin itself (installation, features, sync modes, packaging), see the [plugin documentation](https://github.com/TouchDesigner/TouchEngine-UE/).
 
 ## Using a specific build of TouchEngine
 
-By default, the TouchEngine build used by the Unreal Plugin will be from the most recently installed TouchDesigner on the system.
-
-To override and use a specific build, the Unreal Plugin looks for a shortcut named “TouchEngine” when loading.
-
-If you place any of the following, named "TouchEngine", alongside the .tox you're opening, it will use that build
-
-- a Windows .lnk to a TouchDesigner installation
-- a symlink to a TouchDesigner installation
-- a full TouchDesigner installation
-
-Lastly, you can also use the env variable `TOUCHENGINE_APP_PATH`.
+See [Choose which TouchDesigner build TouchEngine uses](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/install.md#choose-which-touchdesigner-build-touchengine-uses) in the plugin documentation.
 
 ## Known issues and current limitations
 
-See release page for known issues on latest releases.
-
-## TouchEngine For UE Plugin documentation
-
-This repository is covering the sample project and examples, for a complete documentation of the TouchEngine For UE Plugin, follow [this link](https://github.com/TouchDesigner/TouchEngine-UE/).
+See the [plugin's known issues](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/FAQ.md#known-issues) and the release notes on the [Releases page](https://github.com/TouchDesigner/TouchEngine-UE/releases).
