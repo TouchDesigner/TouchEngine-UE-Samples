@@ -10,5 +10,6 @@ public class TouchEngineUESampTarget : TargetRules
 		Type = TargetType.Game;
 		DefaultBuildSettings = BuildSettingsVersion.Latest;
 		ExtraModuleNames.Add("TouchEngineUESamp");
+		IncludeOrderVersion = EngineIncludeOrderVersion.Latest; // Same as the editor target, so packaged builds compile with the same include order
 	}
 }
