@@ -28,9 +28,9 @@ When Unreal is started and the TouchEngine plugin is loaded, it is normal to occ
 
 Remember that you are now working in a game engine and that they are prerequisites to game development being applied. In most cases, you will need all the tools required for an Unreal project to compile, with specific versions. 
 
-Unreal usually points which version and which tool you are missing. Those should includes (and are not limited to): Visual Studio Build Tools 2022, .Net Framework, .Net Core Runtime... etc. 
+Unreal usually points which version and which tool you are missing. Those should includes (and are not limited to): Visual Studio Build Tools (2026 recommended, or 2022 17.14 or newer for Unreal Engine 5.9), .Net Framework, .Net Core Runtime... etc. 
 
-The most common one that users might be missing are the Visual Studio Build Tools, available here: https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2022
+The most common one that users might be missing are the Visual Studio Build Tools, available here: https://visualstudio.microsoft.com/downloads/
 
 ## I package a project making use of the TouchEngine Plugin but none of my .tox assets come with it.
 
