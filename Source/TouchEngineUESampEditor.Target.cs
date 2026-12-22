@@ -13,8 +13,7 @@ public class TouchEngineUESampEditorTarget : TargetRules
 
         // ~ IncludeOrderVersion ~
         // This flag was introduced by Epic for providing backward compatibility to a change in the way they process include orders
-        // While setting IncludeOrderVersion to EngineIncludeOrderVersion.Latest will always use their latest setup, we are explicitly setting this to 5.1 below,
-        // as this is in line with the default Target.cs generated for a new UE 5.1 project 
+        // Setting IncludeOrderVersion to EngineIncludeOrderVersion.Latest always uses Epic's latest include order, which is what a new project uses
         IncludeOrderVersion = EngineIncludeOrderVersion.Latest;
     }
 }
