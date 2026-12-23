@@ -4,7 +4,9 @@
 * **Current TouchEngine version:** `2025.33550+`
 * **Current Plugin version:** `1.9.0`
 
-This Unreal project contains commented examples for the TouchEngine for UE plugin: custom parameters, CHOP, TOP and DAT inputs and outputs, sync modes, and Niagara.
+This Unreal project is a gallery you can walk through, with 27 commented examples for the TouchEngine for UE plugin: custom parameters, CHOP, TOP and DAT inputs and outputs, sync modes, and Niagara. It ends with The Beam Foundry, a light show driven by a single `.tox`.
+
+![The Beam Foundry](docs/assets/samples/show_beams.jpg)
 
 > 💡 This repository covers the sample project. The plugin itself and its full documentation are in the [TouchEngine-UE repository](https://github.com/TouchDesigner/TouchEngine-UE/).
 
@@ -23,14 +25,14 @@ This is a C++ project, so you also need Visual Studio 2026 (recommended), or Vis
    ```
 
 2. Open `TouchEngineUESamp.uproject` and accept when Unreal offers to rebuild the missing modules.
-3. The sample level opens automatically. Press Play and walk up to a sample.
+3. The gallery opens automatically. Press Play, walk up to a bench and press its **Start** button with **E** or a click. Hold **Shift** to sprint.
 
 The [Getting Started](docs/getting-started.md) page covers the other ways to build or install the plugin, and updating.
 
 ## Documentation
 
 * [Getting Started](docs/getting-started.md): clone, build and update the project.
-* [Samples Documentation](docs/samples.md): what each sample shows, and where to find its `.tox` and Blueprint.
+* [Samples Documentation](docs/samples.md): how to use the gallery, what each bench shows, and where to find its `.tox` and Blueprint.
 * [FAQ](docs/FAQ.md)
 
 For the plugin itself (installation, features, sync modes, packaging), see the [plugin documentation](https://github.com/TouchDesigner/TouchEngine-UE/).

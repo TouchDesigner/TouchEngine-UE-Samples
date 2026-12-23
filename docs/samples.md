@@ -1,291 +1,488 @@
 # Samples documentation
 
-Each sample pairs a `.tox` file with a Blueprint that loads it in a TouchEngine component. Matching samples have matching names: for example, `UESample_CHOP_01_Read.tox` is loaded by `BP_UESample_CHOP_01_Read`.
+The project opens on a small gallery, `L_TouchEngineSamples`. It has 27 benches in eight wings, and a large hall with a light show. Each bench shows one thing the plugin can do.
+
+![A wing of the gallery](assets/samples/gallery.jpg)
+
+**Contents**
+
+* [Move around and use a bench](#move-around-and-use-a-bench)
+* [Find a sample's files](#find-a-samples-files)
+* [The benches](#the-benches)
+* [The Beam Foundry](#the-beam-foundry)
+* [Settings shared by the samples](#settings-shared-by-the-samples)
+* [Files without a bench](#files-without-a-bench)
+
+## Move around and use a bench
+
+Press Play, then:
+
+| Key | Action |
+|---|---|
+| W A S D, mouse | Walk and look |
+| Shift | Sprint |
+| Space | Jump |
+| E or left click | Use the control you are looking at. Hold it to drag a slider or a pad. |
+
+A gamepad works too: left stick to walk, right stick to look, left stick click to sprint, bottom button to jump, left button to use.
+
+A prompt says what each control does. A map in the lobby lists the wings.
+
+The right side of every panel is the same:
+
+| Control | What it does |
+|---|---|
+| Light | Shows whether the `.tox` is off, loading, live or failed. |
+| Start / Stop | Loads or unloads the bench's TouchEngine component. |
+| Reset | Puts the controls back and loads the `.tox` again. |
+| Inspect | Opens a card with the inputs, the `.tox`, the outputs and the Blueprint. |
+
+![The Inspect card](assets/samples/inspect.jpg)
+
+Nothing loads until you press Start. The first load takes a few seconds.
+
+## Find a sample's files
 
 | What | Where (from the repository root) |
 |---|---|
 | `.tox` files | `Content/TouchEngineSample/ToxAssets` |
-| Blueprints | `Content/TouchEngineSample/Blueprints` |
-| Level with all the samples | `Content/FirstPersonCPP/Maps/TouchEngineUESamp.umap` (opens when the project starts) |
+| Sample Blueprints | `Content/TouchEngineSample/Blueprints` |
+| Level, benches, materials and the show | `Content/TouchEngineSamples` |
 
-The Blueprints are commented: open them in Unreal to study them. This page explains what each sample shows. Only the first sample's Blueprint is described in detail; the other sections cover what is specific to each sample.
+> ⚠️ The two folders have similar names: `TouchEngineSample` holds the samples, `TouchEngineSamples` holds the gallery around them.
 
-> 💡 If something isn't clear, ask on the [TouchDesigner forum](https://forum.derivative.ca/) so the answer helps everyone.
+In the Outliner, the benches are in the `Gallery` folder, with one subfolder for each wing. To read a sample's Blueprint, press Inspect on its bench to get the name, or find it below. The graphs are commented. All sample Blueprints derive from `BP_TE_Base`, which holds the TouchEngine component and the code they share: loading, prompts, sliders and screens.
 
-**Contents**
+To open the `.tox` of a sample, select its actor and look at **Tox Asset** in the Details panel, or drop the file listed below in TouchDesigner. The networks are annotated.
 
-* [Find a sample's .tox and Blueprint](#find-a-samples-tox-and-blueprint)
-* [Engine Component](#engine-component): Base, Cook Modes
-* [Parameters](#parameters): 01 Simple Get / Set, 02 All supported types, 02b Parameters with CHOP / DAT outputs
-* [TOPs](#tops): 01 Texture Passthrough, 02 Simple Texture, 02b Simple Texture 16-bit, 03 Render Target, 04 sRGB / RGB Compare
-* [CHOPs](#chops): 01 Read, 02 Write, 03 CHOP Soup, 04 Single Sample Channels, 05 Pulse Random Positions, 06 Pulse Random Path, 07 Channel to Light
-* [DATs](#dats): 01 Scoring Setup
-* [Mixed](#mixed): 01 Blend Cube Texture, 01b Blend Cube Texture with Fit, 02 Movie Player, 04 Point Generator, 05 Spring, 06 Erroring Tox
-* [Niagara](#niagara): 01, 02
-* [Other](#other): Sync
-* [Files without a placed sample](#files-without-a-placed-sample)
+The inputs and outputs of the `.tox` files start with `in_` and `out_`. The Blueprint nodes use the same names.
 
-## Find a sample's .tox and Blueprint
+## The benches
 
-The level is organized so that you can match each object with its `.tox` and Blueprint. Look at the **Outliner** when you first open the project: each sample actor is named after its Blueprint.
-
-Every sample is an actor with a TouchEngine component.
-
-![Find .tox and BPs](assets/samples/intro_find_tox.png?raw=true "Find .tox and BPs")
-
-In the screenshot above:
-
-1. Click a sample actor in the viewport (1), or select it in the Outliner (2).
-2. To open its Blueprint, double-click it in the Outliner (2), or click the Blueprint name in blue (3). You can also right-click the actor and browse to the Blueprint asset in the Content Browser.
-3. To find its `.tox`, look at the Details panel (4). With the actor or its TouchEngine component selected, find the **Tox Asset** property in the TouchEngine Component section.
-
-Double-click the Tox Asset to see the path of its `.tox` file:
-
-![Tox Asset and .tox path](assets/samples/intro_tox_asset_path.png?raw=true "Tox Asset and .tox path")
-
-## Engine Component
-
-### Base
-
-`BP_UESample_Component_01_EnginePerform` shows how to load a `.tox` in a TouchEngine component.
-
-The `.tox` outputs all the data from a Perform CHOP, which shows that TouchEngine runs in its own process. A pulsing circle is driven by a Beat CHOP, and the current frame and absolute frame of the Timeline CHOP are written into the TOP output.
-
-![TOX](assets/samples/01_EnginePerform_01.png?raw=true "EnginePerform .tox content.")
-
-The `.tox` has three outputs based on the same Perform CHOP data: a TOP, a CHOP and a DAT. The Blueprint uses only the TOP, `top_performData`. You can edit the Blueprint, or create a new one, to try the other two.
-
-#### The Blueprint in detail
-
-Sample actors are named after their Blueprint, which starts with `BP_UESample_`.
-
-![TOX](assets/samples/01_EnginePerform_02.png?raw=true "EnginePerform in World Outliner.")
-
-Click **Edit BP_UESample_[sample name]** in the Outliner, or select the actor and look at the Details panel.
-
-![TOX](assets/samples/01_EnginePerform_03.png?raw=true "EnginePerform BP_TE_ in Details Panel.")
-
-The Details panel shows the TouchEngine component with the `.tox`'s parameters, inputs (CHOPs, DATs, TOPs) and outputs.
-
-![TOX](assets/samples/01_EnginePerform_04.png?raw=true "EnginePerform TouchEngine component details in Details Panel.")
-
-**Edit BP_UESample_[sample name]** opens the Blueprint editor. Select the TouchEngine component to see the same settings, parameters, inputs and outputs in its Details panel.
-
-![TOX](assets/samples/01_EnginePerform_05.png?raw=true "EnginePerform blueprint editing window view.")
-
-The Blueprint gets the output with **Get TouchEngine Output** and the output name `o/top_performData`. The result is a TOP, which Unreal calls a Texture. **Set Texture Parameter Value** applies it to a Dynamic Material Instance on a plane. In Play mode, the plane shows the TOP output of the `.tox`.
-
-### Cook Modes
-
-The second part of this sample uses the same Blueprint in three actors, each with a different **Cook Mode**: Independent, Synchronized and Delayed Synchronized. Compare how each mode behaves. The [plugin's sync modes page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/sync-modes.md) explains the differences.
-
-![TOX](assets/samples/01_EnginePerform_06.png?raw=true "EnginePerform ToggleButton loader details panel.")
-
-#### Loader buttons
-
-Most samples have a `ToggleButton_Loader` object next to them, which uses `BP_ToggleButton_Loader`. In Play mode, shoot the button to load or unload the `.tox` of the actors it references. In the editor, its **FIRE FROM EDITOR** button in the Details panel does the same, if the component has **Allow Running In Editor** enabled. In the Cook Modes example, one button references the three actors.
-
-## Parameters
-
-### 01 - Simple Parameters Get / Set
-
-`BP_UESample_Pars_01_SimpleParametersGetSet` shows how to set and read the basic parameter types from a Blueprint, with **Set TouchEngine Parameter** and **Get TouchEngine Parameter**.
-
-The values are printed on screen. Change the parameters in the Details panel to see them update.
-
-### 02 - Parameters, all supported types
-
-`BP_UESample_Pars_02_Parameters` is similar to the previous sample, but uses every supported parameter type. The [plugin's parameters page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/how-tos/work-with-Pars.md) lists how each TouchDesigner type maps to Unreal.
-
-### 02b - Parameters with CHOP / DAT outputs
-
-`BP_UESample_Pars_02_ParametersWOutpout` uses the same `.tox` and a Blueprint close to sample 02. It also reads a CHOP output and a DAT output. Inside the `.tox`, a Parameter CHOP and a Parameter DAT send out the same parameter values that you set.
-
-## TOPs
-
-> 💡 The [plugin's TOPs page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/how-tos/work-with-TOPs.md) explains texture inputs, outputs and supported formats.
-
-### 01 - Texture Passthrough
-
-`BP_UESample_TOP_01_SimpleTexturePassThrough` sends a texture through TouchEngine and applies the result to a material. The [Engine Component](#engine-component) sample uses a similar setup for its TOP output.
-
-When the sample loads, it shows the TouchDesigner Jellybeans. Assign an Unreal texture to the TOP input in the Details panel to see it pass through TouchEngine.
-
-### 02 - Simple Texture
-
-`BP_UESample_TOP_02_SimpleTexture` gets a texture generated in TouchEngine and uses it in Unreal.
-
-### 02b - Simple Texture 16-bit
-
-`BP_UESample_TOP_02_SimpleTexture16bit` is the same as sample 02, but the `.tox` (`UESample_TOP_02b_SimpleTexture16BitFRBG.tox`) outputs a 16-bit float texture.
-
-Its material is different: because the texture isn't 8-bit, it uses a **Linear Color** sampler instead of the **Color** sampler used so far.
-
-> ⚠️ **Texture types, bit depth and materials**
->
-> Look at the material used in each sample that sends textures to TouchEngine, and especially in those that receive textures from it. Each material is set up for the content and the texture format it receives.
->
-> When you import a texture asset, Unreal can pick a format that TouchEngine doesn't support. If that happens with one of your files, please open an issue on GitHub and attach the file in a `.zip`.
->
-> TOP outputs are always converted to a texture that Unreal can use.
-
-### 03 - Render Target
-
-`BP_UESample_TOP_03_RenderTargetIn` sends a Render Target to TouchEngine.
-
-A **SceneCaptureComponent2D** captures the scene from its point of view into the `RT_TouchEngine` Render Target, as 32-bit float RGBA. The Render Target is sent to TouchEngine, which distorts it and sends it back. The result is applied to the material of a plane.
-
-### 04 - sRGB / RGB Compare
-
-`BP_UESample_TOP_04_sRGB_RGB_Compare` helps compare textures sent with different formats or color spaces, or displayed with different materials. Use it to compare pixel values between sRGB and linear textures.
-
-## CHOPs
-
-> 💡 The CHOP Blueprints show several approaches and tips. Take some time to read their comments. The [plugin's CHOPs page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/how-tos/work-with-CHOPs.md) describes the CHOP nodes.
-
-### 01 - Read from CHOPs
-
-`BP_UESample_CHOP_01_Read` shows how to use the data of a CHOP output: multiple channels of one sample, one channel of many samples, and multiple channels of many samples.
-
-### 02 - Write to CHOPs
-
-`BP_UESample_CHOP_02_Write` shows how to build CHOP data, with CHOP and CHOP channel structures, and how to set several CHOP inputs. In Play mode, it sends the player's position to TouchEngine, which passes it through; the output is printed on screen.
-
-### 03 - CHOP Soup
-
-`BP_UESample_CHOP_03_CHOPSoup` mixes the previous samples. TouchEngine processes the data it receives and sends it back out in a different layout.
-
-### 04 - Single Sample Channels
-
-`BP_UESample_CHOP_04_SingleSampleChannels` uses many CHOP channels with one sample each.
-
-In the event graph, **Get TouchEngine Output** returns a CHOP. Its 1024 channels of one sample each set the distance between the center of the shape and each satellite.
-
-The data is passed to the **Set Satellite Distances** function of `BP_OrbiterCubes`, which creates the instances and sets their transforms. `BP_OrbiterCubes` is also used by CHOP samples 05 and 06 and by Mixed sample 04.
-
-### 05 - Pulse Generate Random Positions
-
-`BP_UESample_CHOP_05_PulseGenerateRandomPositions` uses three channels, `tx`, `ty` and `tz`, of 100 samples each.
-
-When you hit the button, the Blueprint pulses the **Generate** parameter with **Set TouchEngine Parameter**. The `.tox` generates new positions, and a Filter CHOP smooths the change over one second. Unreal reads the positions with **Get TouchEngine Output**.
-
-The returned CHOP is passed by reference to **Fill Pos Array**, which converts it into an array of transforms.
-
-> 💡 **Fill Pos Array** shows the **Get Channel** node and the **Break** nodes.
-
-### 06 - Pulse Generate Random Path
-
-`BP_UESample_CHOP_06_PulseGenerateRandomPath` uses three channels, `tx`, `ty` and `tz`, with as many samples as the **Resolution** parameter. Pulsing **Generate** creates a new data set, and a Filter CHOP smooths the change over one second.
-
-By default, only the `chop_currentPathPosition` output is used: it moves a sphere along a path. You can use `chop_pathData` with the technique shown in sample 05.
-
-Inside the `.tox`, **Resolution** sets the length of several Pattern CHOPs, which make up the path. Pulsing **Generate** saves a new seed from `noise2` and passes it to the Pattern CHOPs as their number of cycles. An LFO CHOP set to Ramp then scrubs the path over time, through a Lookup CHOP.
-
-### 07 - Channel to Light
-
-`BP_UESample_CHOP_07_RGBLight` drives a light. The `chop_rgbBrightness` input sets its brightness, and the `chop_rgbOut` output, three channels (R, G, B) of one sample each, sets its color.
-
-## DATs
-
-### 01 - Scoring Setup
-
-`BP_UESample_DAT_01_SimpleScoring` uses DATs and TouchDesigner's Python engine to build a scoring system. Unreal has its own tools for this; the point is to show logic written in TouchDesigner that Unreal can use directly.
-
-The `.tox` also has a DAT input, which passes its values to a Touch Out DAT. It's only used for diagnostics. DAT inputs are arrays of strings, which become a single column.
-
-#### Parameters
-
-| Parameter | Type | Use |
+| | Bench | Sample |
 |---|---|---|
-| Players | String | A space-separated list of players. |
-| Index to update | Int | Which player of the Players list to update. |
-| Operator | Menu | The operation to run on that player. |
-| Points | Int | The number of points to add or subtract. |
-| Send | Pulse | Runs the operation. |
-| Reset | Pulse | Resets all scores to 0. |
+| 01 | [First light](#01---first-light) | Components 01 · Base |
+| 02 | [Cook modes](#02---cook-modes) | Components 02 · Sync Modes |
+| 03 | [Focus a beam](#03---focus-a-beam) | Parameters 01 · Simple Get / Set |
+| 04 | [Build a cue](#04---build-a-cue) | Parameters 02 · All supported types |
+| 05 | [Trace a cue](#05---trace-a-cue) | Parameters 02b · CHOP / DAT outputs |
+| 06 | [Texture passthrough](#06---texture-passthrough) | TOPs 01 · Texture Passthrough |
+| 07 | [One texture, many panels](#07---one-texture-many-panels) | TOPs 02 · Simple Texture |
+| 08 | [Light in 16-bit](#08---light-in-16-bit) | TOPs 02b · Simple Texture, 16-bit |
+| 09 | [Live camera return](#09---live-camera-return) | TOPs 03 · Render Target |
+| 10 | [Compare color spaces](#10---compare-color-spaces) | TOPs 04 · sRGB / RGB Compare |
+| 11 | [A wave of light](#11---a-wave-of-light) | CHOPs 01 · Read from CHOPs |
+| 12 | [Follow the performer](#12---follow-the-performer) | CHOPs 02 · Write to CHOPs |
+| 13 | [Shape the wave](#13---shape-the-wave) | CHOPs 03 · CHOP Soup |
+| 14 | [1,024 channels](#14---1024-channels) | CHOPs 04 · Single Sample Channels |
+| 15 | [Scatter 100 lights](#15---scatter-100-lights) | CHOPs 05 · Pulse Generate Random Positions |
+| 16 | [Generate a camera path](#16---generate-a-camera-path) | CHOPs 06 · Pulse Generate Random Path |
+| 17 | [Drive an RGB light](#17---drive-an-rgb-light) | CHOPs 07 · Channel to Light |
+| 18 | [Live leaderboard](#18---live-leaderboard) | DATs 01 · Scoring Setup |
+| 19 | [Blend two textures](#19---blend-two-textures) | Mixed 01 · Blend Cube Texture |
+| 20 | [Fit before blending](#20---fit-before-blending) | Mixed 01b · Blend Cube Texture with Fit |
+| 21 | [Play a movie](#21---play-a-movie) | Mixed 02 · Movie Player |
+| 22 | [Seed a light field](#22---seed-a-light-field) | Mixed 04 · Point Generator |
+| 23 | [Trigger a spring](#23---trigger-a-spring) | Mixed 05 · Spring |
+| 24 | [Render a point cloud](#24---render-a-point-cloud) | Niagara 01 · Point cloud |
+| 25 | [Sculpt with noise](#25---sculpt-with-noise) | Niagara 02 · Noise TOP particles |
+| 26 | [Match the frames](#26---match-the-frames) | Sync 01 · Frame sync |
+| 27 | [Recover from an error](#27---recover-from-an-error) | Mixed 06 · Erroring Tox |
 
-#### Outputs
+### Components
 
-- `dat_sortedDescScore`: a simple leaderboard, as a DAT.
-- `chop_sortedDescScore`: a CHOP with one channel per player, named after the player. Each channel has one sample: the player's points.
+#### 01 - First light
 
-#### Inside the .tox
+*Components 01 · Base*
 
-The network is mostly DATs, with Parameter Execute callbacks. Each time **Send** is pulsed, a Python script reads the parameters of the COMP and adds or subtracts points. `dat_sortedDescScore` lists the players from best to worst score.
+The smallest complete sample: load a `.tox`, get its texture and show it on a screen. The panel shows the frame TouchEngine is on and how many frames a second it makes, which has its own rate: TouchEngine runs in a separate process.
 
-#### The Blueprint
+![First light](assets/samples/bench_01.jpg)
 
-This sample relies on the Details panel: set the parameters there.
+- **Try:** Stop and Start the exhibit, and watch the frame count begin again.
+- **Look at:** `out_monitor` is the picture. `out_frame` and `out_perform` are CHOPs. `out_performTable` holds the same performance data as a DAT; no Blueprint reads it yet, so it is a good first exercise.
+- **Files:** `BP_UESample_Component_01_EnginePerform`, `UESample_Component_01_EnginePerform.tox`
 
-When you shoot the button, the Blueprint pulses **Send**, and the `.tox` applies the operation set by the other parameters.
+#### 02 - Cook modes
 
-The Blueprint reads `o/dat_sortedDescScore` with **Get TouchEngine Output**, then calls its **Set Score Text** function. It loops over the rows and columns of the DAT with **Get Cell** and rebuilds the leaderboard as text objects. The best player is at the top.
+*Components 02 · Sync Modes*
 
-## Mixed
+Three components load the same `.tox`, each with its own **Cook Mode**. Every picture carries the number of the Unreal frame that asked for it, so the bench can measure how many frames late each monitor is: **Synchronized** is 0, **Delayed Synchronized** is at most 1, and **Independent** varies.
 
-### 01 - Blend Cube Texture
+![Cook modes](assets/samples/bench_02.jpg)
 
-`BP_UESample_Mixed_01_SimpleBlendCubeTexture` uses two TOP inputs and a simple composite between TOP A and TOP B. The **Blend** parameter sets the blend factor.
+- **Try:** Raise **WORK PER ENGINE FRAME**. Synchronized makes Unreal wait, so the frame rate of the whole project drops. Press **FREEZE** to compare the three pictures.
+- **Look at:** The two synchronized components have a **TE Frame Rate** of 240, above Unreal's own rate; below it, some frames bring nothing new. FREEZE uses **Keep Frame Texture**, because the textures TouchEngine returns are reused for later frames. See the [sync modes page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/sync-modes.md).
+- **Files:** `BP_UESample_Component_02_CookModes`, `UESample_Component_01_EnginePerform.tox`
 
-Shoot the arrows on the sides of the box to raise or lower **Blend**. The **Update Blend Value** function sets it with **Set TouchEngine Parameter**. You can also assign Unreal textures to replace the default Banana and UV board textures.
+### Parameters
 
-### 01b - Blend Cube Texture with Fit
+The [plugin's parameters page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/how-tos/work-with-Pars.md) lists how each TouchDesigner type maps to Unreal.
 
-Same as sample 01, but the `.tox` (`UESample_Mixed_01b_SimpleBlendCubeTextureWFit.tox`) passes each texture through a Fit TOP. Without it, the blend "jumps" at the midpoint when the two textures have different resolutions.
+#### 03 - Focus a beam
 
-### 02 - Movie Player
+*Parameters 01 · Simple Get / Set*
 
-`BP_UESample_Mixed_02_MoviePlayer` relies on the palette's **movieEngine** component. The Blueprint mostly uses the texture output, as in the TOP samples. Use the exposed parameters to play other video files and control playback.
+Sets parameters of the basic types with **Set TouchEngine Parameter**, and reads them back with **Get TouchEngine Parameter**. A small moving head follows them.
 
-The Blueprint also binds most of the component's events (On Tox Started Loading, On Tox Loaded, On Tox Failed Load, On Tox Reset, On Tox Unloaded, On Start Frame, On End Frame), so it's a good place to see how they're used.
+![Focus a beam](assets/samples/bench_03.jpg)
 
-### 04 - Point Generator
+- **Try:** Drag on the **PAN / TILT** pad and the **DIMMER**, then open **Inspect** to see the values read back.
+- **Look at:** `out_beam` returns the values after the `.tox` has smoothed them, so the head glides.
+- **Files:** `BP_UESample_Pars_01_SimpleParametersGetSet`, `UESample_Pars_01_SimpleParametersGetSet.tox`
 
-`BP_UESample_Mixed_04_PointGenerator` uses the palette's **pointGenerator** to generate positions for as many points as the **Num Points** parameter. See the [pointGenerator documentation](https://docs.derivative.ca/Palette:pointGenerator) for details.
+#### 04 - Build a cue
 
-Change the parameters while playing to see their effect. The setup is similar to the CHOP samples that place spheres or cubes.
+*Parameters 02 · All supported types*
 
-> ⚠️ This sample places the instances from CHOP samples. It's optimized, but it scales poorly and becomes inefficient with large data sets. For many points, look at the [Niagara](#niagara) samples, which sample a texture instead.
+One parameter of every supported type, on the `.tox`'s "All types" page, each set with the matching Unreal type. A few of them shape a row of twelve hanging light bars.
 
-### 05 - Spring
+![Build a cue](assets/samples/bench_04.jpg)
 
-`BP_UESample_Mixed_05_Spring` is based on one of the Spring CHOP snippets in TouchDesigner. The top level of the `.tox` exposes a trigger (**Spring Trigger**, a Pulse parameter) and several Spring CHOP parameters. A CHOP input can also trigger the spring effect.
+- **Try:** Change **PATTERN** (a menu), **TINT** (a colour) and **MIRROR** (a toggle), then **FIRE** the cue (a pulse).
+- **Look at:** A menu takes the index of the entry. A colour takes an array of floats.
+- **Files:** `BP_UESample_Pars_02_Parameters`, `UESample_Pars_02_Parameters.tox`
 
-Change the parameters while playing to see their effect.
+#### 05 - Trace a cue
 
-There are two buttons, and both start the motion of the sphere. One sends CHOP data that briefly goes from 0 to 1, the other pulses the **Spring Trigger** parameter.
+*Parameters 02b · CHOP / DAT outputs*
 
-### 06 - Erroring Tox
+The same `.tox`, read the other way: the parameters come back as CHOP channels and as cells of a DAT.
 
-`BP_UESample_Mixed_06_ErroringTox` loads a `.tox` that contains errors on purpose, to show how TouchEngine reports them in Unreal. The Blueprint prints a message from **On Tox Loaded** and the frame number from **On End Frame**, so you can see whether the `.tox` keeps running. Check the Message Log (category **TouchEngine**) while it runs.
+![Trace a cue](assets/samples/bench_05.jpg)
 
-## Niagara
+- **Try:** Pick a **PARAMETER**, move its slider and compare the two columns.
+- **Look at:** The CHOP gives numbers, the DAT gives text.
+- **Files:** `BP_UESample_Pars_02_ParametersWOutpout`, `UESample_Pars_02_Parameters.tox`
 
-> 💡 In each Niagara System, click the module items: the ones that matter, or that are tweaked, are commented on the side. The second sample isn't commented, because it's mostly the same as the first one, with more processing and effects on the particle positions.
+### TOPs
 
-### 01
+The [plugin's TOPs page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/how-tos/work-with-TOPs.md) explains texture inputs, outputs and supported formats.
 
-`BP_UESample_Niagara_01` uses a 32-bit float TOP generated in TouchEngine. By default, the `.tox` loads a `.ply` file and rotates it continuously; each pixel of the TOP is a position. Niagara, Unreal's particle system, samples these positions and uses them as the base position of each particle. The result is close to a 1:1 view of the `.ply` file, as you'd see it as points in TouchDesigner.
+#### 06 - Texture passthrough
 
-### 02
+*TOPs 01 · Texture Passthrough*
 
-`BP_UESample_Niagara_02` uses the same approach, but the positions come from a Noise TOP instead of a `.ply` file, sent to Unreal as a 32-bit float texture. Niagara samples the pixels for both the positions and the colors of the particles. The particle system is tweaked, so the final positions don't match the sampled texture 1:1.
+Sends an Unreal texture into the `.tox` and shows what comes back on a curved screen.
 
-## Other
+![Texture passthrough](assets/samples/bench_06.jpg)
+
+- **Try:** Press **PICTURE** for another texture, and **BYPASS** to show the source directly. The picture shouldn't change.
+- **Look at:** A TOP input takes a Texture 2D or a render target. The screen is nine flat segments; each shows its own part of one texture.
+- **Files:** `BP_UESample_TOP_01_SimpleTexturePassThrough`, `UESample_TOP_01_SimpleTexturePassThrough.tox`
+
+#### 07 - One texture, many panels
+
+*TOPs 02 · Simple Texture*
+
+One TouchDesigner texture spread over seven separate fins.
+
+![One texture, many panels](assets/samples/bench_07.jpg)
+
+- **Try:** Press **UV GUIDES** to see which slice of the texture each fin shows.
+- **Look at:** One output feeds seven material instances. Only their UV offset and scale differ.
+- **Files:** `BP_UESample_TOP_02_SimpleTexture`, `UESample_TOP_02_SimpleTexture.tox`
+
+#### 08 - Light in 16-bit
+
+*TOPs 02b · Simple Texture, 16-bit*
+
+The same dark gradient twice: in 16-bit float and in 8-bit.
+
+![Light in 16-bit](assets/samples/bench_08.jpg)
+
+- **Try:** Drag **STRETCH THE CONTRAST** until bands appear in the 8-bit gradient.
+- **Look at:** The 16-bit texture needs a **Linear Color** sampler in its material.
+- **Files:** `BP_UESample_TOP_02_SimpleTexture16bit`, `UESample_TOP_02b_SimpleTexture16BitFRBG.tox`
+
+#### 09 - Live camera return
+
+*TOPs 03 · Render Target*
+
+A Scene Capture films an object into a render target. TouchDesigner displaces the picture and sends it back.
+
+![Live camera return](assets/samples/bench_09.jpg)
+
+- **Try:** Move **DISPLACE**, or switch the **EFFECT** off to compare the return with the camera feed.
+- **Look at:** The order matters: the Blueprint moves the object, captures it, then sends the render target.
+- **Files:** `BP_UESample_TOP_03_RenderTargetIn`, `UESample_TOP_03_RenderTargetIn.tox`
+
+#### 10 - Compare color spaces
+
+*TOPs 04 · sRGB / RGB Compare*
+
+One 8-bit texture, read as sRGB on the left and as linear on the right.
+
+![Compare color spaces](assets/samples/bench_10.jpg)
+
+- **Try:** Drag the **WIPE** across the test card, and press **PATCH** to read the next grey patch.
+- **Look at:** If a TouchDesigner picture looks washed out or too dark in Unreal, this difference is usually why.
+- **Files:** `BP_UESample_TOP_04_sRGB_RGB_Compare`, `UESample_TOP_04_sRGB_RGB_Compare.tox`
+
+### CHOPs
+
+The [plugin's CHOPs page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/how-tos/work-with-CHOPs.md) describes the CHOP nodes.
+
+#### 11 - A wave of light
+
+*CHOPs 01 · Read from CHOPs*
+
+Reads a CHOP with three channels (`pan`, `tilt`, `dim`) of five samples. Sample *i* drives moving head *i*.
+
+![A wave of light](assets/samples/bench_11.jpg)
+
+- **Try:** Press **SOLO** to step through the heads and see the sample each one uses.
+- **Look at:** **Inspect** also shows the simpler layouts: several channels of one sample, and one channel of several samples. **Read Sample** in `BP_TE_Base` reads a value safely while a CHOP is still empty.
+- **Files:** `BP_UESample_CHOP_01_Read`, `UESample_CHOP_01_Read.tox`
+
+#### 12 - Follow the performer
+
+*CHOPs 02 · Write to CHOPs*
+
+Sends your position in the gallery to three CHOP inputs of different shapes.
+
+![Follow the performer](assets/samples/bench_12.jpg)
+
+- **Try:** Press **TRACK** and walk around. The ivory marker is what Unreal sends, the orange one is what comes back 0.4 seconds later, and the dots are your trail.
+- **Look at:** The Blueprint shows how to build the CHOP and CHOP Channel structures.
+- **Files:** `BP_UESample_CHOP_02_Write`, `UESample_CHOP_02_Write.tox`
+
+#### 13 - Shape the wave
+
+*CHOPs 03 · CHOP Soup*
+
+Two single values go in, and one channel of twelve samples comes back to set the height of twelve rods.
+
+![Shape the wave](assets/samples/bench_13.jpg)
+
+- **Try:** Press anywhere on the **XY PAD**.
+- **Look at:** The input and output of a `.tox` don't need the same layout.
+- **Files:** `BP_UESample_CHOP_03_CHOPSoup`, `UESample_CHOP_03_CHOPSoup.tox`
+
+#### 14 - 1,024 channels
+
+*CHOPs 04 · Single Sample Channels*
+
+1,024 channels of one sample each. Every channel sets how far one cube sits from the centre.
+
+![1,024 channels](assets/samples/bench_14.jpg)
+
+- **Try:** Move the **CHANNEL** slider to pick a cube and read its value.
+- **Look at:** With this many channels, break the CHOP structure and loop over the arrays by reference, instead of calling **Get Channel** for each one.
+- **Files:** `BP_UESample_CHOP_04_SingleSampleChannels`, `UESample_CHOP_04_SingleSampleChannels.tox`
+
+#### 15 - Scatter 100 lights
+
+*CHOPs 05 · Pulse Generate Random Positions*
+
+Three channels (`tx`, `ty`, `tz`) of 100 samples place 100 cubes.
+
+![Scatter 100 lights](assets/samples/bench_15.jpg)
+
+- **Try:** Press **GENERATE**: a pulse parameter makes the `.tox` pick new positions, and the cubes glide there.
+- **Look at:** The cubes are instances of one mesh.
+- **Files:** `BP_UESample_CHOP_05_PulseGenerateRandomPositions`, `UESample_CHOP_05_PulseGenerateRandomPositions.tox`
+
+#### 16 - Generate a camera path
+
+*CHOPs 06 · Pulse Generate Random Path*
+
+The `.tox` makes a path. Unreal draws it as beads and moves a chrome sphere along it.
+
+![Generate a camera path](assets/samples/bench_16.jpg)
+
+- **Try:** Change **RESOLUTION**, the number of samples in the path, then **GENERATE** a new one.
+- **Look at:** `out_path` is the whole path. `out_position` is only where the sphere is now.
+- **Files:** `BP_UESample_CHOP_06_PulseGenerateRandomPath`, `UESample_CHOP_06_PulseGenerateRandomPath.tox`
+
+#### 17 - Drive an RGB light
+
+*CHOPs 07 · Channel to Light*
+
+Three channels of one sample set the colour of a real Unreal light.
+
+![Drive an RGB light](assets/samples/bench_17.jpg)
+
+- **Try:** Move **BRIGHTNESS**: Unreal sends it as a CHOP, and the colours come back dimmer or brighter.
+- **Look at:** A single value can go straight into the value pin of **Set TouchEngine Input**.
+- **Files:** `BP_UESample_CHOP_07_RGBLight`, `UESample_CHOP_07_RGBLight.tox`
+
+### DATs
+
+The [plugin's DATs page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/how-tos/work-with-DATs.md) describes the DAT nodes.
+
+#### 18 - Live leaderboard
+
+*DATs 01 · Scoring Setup*
+
+A scoreboard whose logic is Python in the `.tox`. Unreal sends the names as a DAT, and gets back a sorted table.
+
+![Live leaderboard](assets/samples/bench_18.jpg)
+
+- **Try:** Pick a **DRIVER** and give or take points. The board sorts itself.
+- **Look at:** Row 0 of the table is the header. The Blueprint sets **Player** and **Points**, then pulses **Send**; all three arrive in the same frame.
+- **Files:** `BP_UESample_DAT_01_SimpleScoring`, `UESample_DAT_01_SimpleScoring.tox`
+
+### Mixed
+
+Several types of data together.
+
+#### 19 - Blend two textures
+
+*Mixed 01 · Blend Cube Texture*
+
+Two textures and a **Blend** parameter go in, one blended texture comes back.
+
+![Blend two textures](assets/samples/bench_19.jpg)
+
+- **Try:** Drag **BLEND**, or press **SWEEP** to move it automatically.
+- **Look at:** Both pictures are the same size here. The next bench shows what happens when they aren't.
+- **Files:** `BP_UESample_Mixed_01_SimpleBlendCubeTexture`, `UESample_Mixed_01_SimpleBlendCubeTexture.tox`
+
+#### 20 - Fit before blending
+
+*Mixed 01b · Blend Cube Texture with Fit*
+
+The same Blueprint with pictures of different sizes.
+
+![Fit before blending](assets/samples/bench_20.jpg)
+
+- **Try:** Switch **FIT** off and on while you blend, and watch the output size above the cube.
+- **Look at:** With **FIT** on, a Fit TOP brings both pictures to one size first.
+- **Files:** `BP_UESample_Mixed_01_SimpleBlendCubeTexture`, `UESample_Mixed_01b_SimpleBlendCubeTextureWFit.tox`
+
+#### 21 - Play a movie
+
+*Mixed 02 · Movie Player*
+
+Controls a Movie File In TOP from Unreal: file, play, loop and position.
+
+![Play a movie](assets/samples/bench_21.jpg)
+
+- **Try:** Hold and drag **SCRUB**, or press **CLIP** for the other film.
+- **Look at:** The Blueprint builds a full path to the clips in `ToxAssets/media`. The time bar shows the player's own state (`out_state`), not the last button you pressed.
+- **Files:** `BP_UESample_Mixed_02_MoviePlayer`, `UESample_Mixed_02_MoviePlayer.tox`
+
+#### 22 - Seed a light field
+
+*Mixed 04 · Point Generator*
+
+Plants hundreds of small lights from CHOP samples. TouchEngine sets where they stand and how bright they are.
+
+![Seed a light field](assets/samples/bench_22.jpg)
+
+- **Try:** Change the number of **LIGHTS**, or plant a **NEW SEED**. **SEED 1** always gives the same field again.
+- **Look at:** CHOP samples are read on the CPU. For thousands of points, use a texture, as the Niagara benches do.
+- **Files:** `BP_UESample_Mixed_04_PointGenerator`, `UESample_Mixed_04_PointGenerator.tox`
+
+#### 23 - Trigger a spring
+
+*Mixed 05 · Spring*
+
+A Spring CHOP moves a ball, and a graph shows the last four seconds.
+
+![Trigger a spring](assets/samples/bench_23.jpg)
+
+- **Try:** Start it with **PULSE** (a parameter) or **CHOP** (an input), then change the **DAMPING**.
+- **Look at:** The CHOP trigger is held at 1 for a tenth of a second: a value sent for only one frame is easy to miss.
+- **Files:** `BP_UESample_Mixed_05_Spring`, `UESample_Mixed_05_SpringData.tox`
+
+### Niagara
+
+These benches send positions as 32-bit float textures. Each texel is one point, so Niagara reads them on the GPU.
+
+#### 24 - Render a point cloud
+
+*Niagara 01 · Point cloud*
+
+A scan becomes three textures: positions, normals and colours. The three small screens show them as they arrive.
+
+![Render a point cloud](assets/samples/bench_24.jpg)
+
+- **Try:** Change **POINT SIZE**, then **SCATTER** the banana into the room and put it back together.
+- **Look at:** The particle system is `NS_ScanCloud`. It uses nearest filtering: a mix of two neighbouring texels would be a point that doesn't exist. The scan, `banana.ply`, comes from the samples folder of the TouchDesigner installation.
+- **Files:** `BP_UESample_Niagara_01`, `UESample_Niagara_01.tox`
+
+#### 25 - Sculpt with noise
+
+*Niagara 02 · Noise TOP particles*
+
+A 64 x 64 Noise TOP places 4,096 particles.
+
+![Sculpt with noise](assets/samples/bench_25.jpg)
+
+- **Try:** **NOISE IN TOUCHDESIGNER** changes the texture. **DRIFT IN NIAGARA** adds motion that TouchEngine doesn't know about.
+- **Look at:** The particle system is `NS_TexturePoints`.
+- **Files:** `BP_UESample_Niagara_02`, `UESample_Niagara_02.tox`
 
 ### Sync
 
-`BP_UESample_Other_Sync` shows how to keep inputs and outputs in step with **Synchronized** cook mode, and how to read the frame data of **On Start Frame** and **On End Frame**: frame IDs, **Frame Last Updated**, cook start and end times, and **Was Frame Dropped**.
+#### 26 - Match the frames
 
-Read the comments in its Blueprint. They explain why a cook can succeed without new outputs, for example when TouchEngine runs at a lower frame rate than Unreal. See also the [plugin's sync modes page](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/sync-modes.md).
+*Sync 01 · Frame sync*
 
-## Files without a placed sample
+Unreal draws the top half of a dial and TouchEngine the bottom half, both from the same frame number. In **Synchronized** mode the two halves form one unbroken dial. The card counts the frames that matched in a row.
 
-These files are in the project but have no sample placed in the level, or no Blueprint:
+![Match the frames](assets/samples/bench_26.jpg)
+
+- **Try:** Raise **TEST DELAY** to make TouchEngine late on purpose, and see the dial break. **HOLD** stops on one frame, and **STEP** moves one frame further.
+- **Look at:** The Blueprint sends `in_frame` in **On Start Frame** and reads the result in **On End Frame**. In Synchronized mode, that event belongs to the frame just sent. **Input Buffer Limit** is 1 and **TE Frame Rate** is 240.
+- **Files:** `BP_UESample_Other_Sync`, `UESample_Other_Sync.tox`
+
+### Errors
+
+This bench is in the Mixed wing.
+
+#### 27 - Recover from an error
+
+*Mixed 06 · Erroring Tox*
+
+A `.tox` that breaks on purpose, and a board that shows how the Blueprint notices.
+
+![Recover from an error](assets/samples/bench_27.jpg)
+
+- **Try:** Press **SCRIPT ERROR** or **SLOW COOK**, read the board, then press **NO FAULT**.
+- **Look at:** **On End Frame** reports **Is Successful** and **Result**. After a script error, the result is still Success and the last value stays, so also check that the values keep changing. Details are in the Message Log, category **TouchEngine**. This bench raises errors only when you ask for them.
+- **Files:** `BP_UESample_Mixed_06_ErroringTox`, `UESample_Mixed_06_ErroringTox.tox`
+
+## The Beam Foundry
+
+The large hall next to the lobby shows a complete use of the plugin: one `.tox` drives a whole light rig.
+
+![The Beam Foundry](assets/samples/show_beams.jpg)
+
+`UESample_Show_BeamFoundry.tox` sends the light levels, colours and angles for:
+
+- 40 panes of glass
+- 52 moving heads
+- 9 ceiling bars
+
+Use the pedestal in the middle of the hall:
+
+| Control | What it does |
+|---|---|
+| Start / stop | Loads or unloads the show. |
+| Next cue | Goes to the next of three cues: the show itself (a 40-second loop), a chase that lights one fixture of each kind at a time, and a still look. |
+| Master | Dims everything: 100, 75, 50, then 25%. |
+| Solo | Shows only the glass, the heads or the bars. You can combine them. |
+
+![The glass at the start of the show](assets/samples/show_glass.jpg)
+
+The Blueprints are in `Content/TouchEngineSamples/Show/BeamFoundry`. `BP_Show_BeamFoundry` loads the `.tox` and passes its outputs to the lights, and `BP_ShowPedestal` is the control panel. Each control sets one custom parameter of the `.tox` (**Cue**, **Master** and the three solos), so you can test the show in TouchDesigner without Unreal.
+
+## Settings shared by the samples
+
+- **Input Buffer Limit** is 1 in every sample. The plugin's default is 10. In **Independent** mode, a long queue makes the result late: when Unreal is as fast as TouchEngine, the queue stays full and the picture arrives several frames after the input. With 1, TouchEngine always works on the newest input. Keep a longer queue if every input must be processed.
+- **TE Frame Rate** is 60, except for the synchronized components of benches 02 and 26, where it is 240.
+- **Cook timed-out** can appear once in the log when a `.tox` starts, because the first frame takes the longest.
+
+## Files without a bench
 
 | File | Notes |
 |---|---|
-| `BP_UESample_TOP_02_SimpleTexture_RGBOut` | A Blueprint that isn't placed in the level. |
-| `UESample_Mixed_03_SimpleBlendCubeTextureWFit.tox` | A `.tox` with no matching Blueprint. |
-| `UESample_Niagara_03_Spout.tox`, `SpoutToNiagaraPlayground.toe` | A Spout to Niagara experiment, with no Blueprint. |
-| `UESample_Other_nDisplay.tox` | A `.tox` for nDisplay setups, with no Blueprint. |
+| `UESample_Mixed_03_SimpleBlendCubeTextureWFit.tox` | Not used. It is close to bench 20's `.tox`. |
+| `UESample_Niagara_03_Spout.tox`, `SpoutToNiagaraPlayground.toe` | A Spout to Niagara experiment. |
+| `UESample_Other_nDisplay.tox` | For nDisplay setups. |
+| `NS_TouchEngineNiagara`, `NS_TouchEngineNiagaraPassThrough` | The earlier Niagara systems. They keep adding particles while they run; use `NS_ScanCloud` or `NS_TexturePoints` as a starting point instead. |
+
+> 💡 If something isn't clear, ask on the [TouchDesigner forum](https://forum.derivative.ca/) so the answer helps everyone.

@@ -50,7 +50,7 @@ Use this if you want to debug, or if Option A fails and you want to see the buil
 
 ### Option C: use a release of the plugin
 
-The project still has its own C++ code, so Unreal builds that part on first launch (see Option A), but the plugin itself comes prebuilt.
+The project has a small C++ module of its own, so Unreal builds that part on first launch (see Option A), but the plugin itself comes prebuilt.
 
 1. Download the latest `TouchEngine-UE_<version>.zip` for your engine version from the [plugin's Releases page](https://github.com/TouchDesigner/TouchEngine-UE/releases).
 2. Delete the contents of `Plugins/TouchEngine`, then unzip the archive into `Plugins`. The result must be `Plugins/TouchEngine/TouchEngine.uplugin`, with a structure similar to this screenshot:
@@ -58,6 +58,10 @@ The project still has its own C++ code, so Unreal builds that part on first laun
    ![Plugin folder structure](assets/ueSamples03.png?raw=true "Plugin folder structure")
 
 3. Open `TouchEngineUESamp.uproject` in Unreal Engine 5.9.
+
+## Open the gallery
+
+The project opens on `Content/TouchEngineSamples/Maps/L_TouchEngineSamples`. The first time, Unreal compiles shaders for a few minutes. Press Play, walk to a bench and press **Start**. The [samples page](samples.md) explains the controls and each bench.
 
 ## Update
 
@@ -70,7 +74,7 @@ The second command moves the plugin to the version the samples expect. If you bu
 
 ## Package the project
 
-Before packaging, follow the plugin's [packaging checklist](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/packaging.md). This project already lists its `.tox` folder in **Additional Non-Asset Directories to Copy**.
+Before packaging, follow the plugin's [packaging checklist](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/packaging.md). This project already lists its `.tox` folder, which also holds the movie clips, in **Additional Non-Asset Directories to Copy**.
 
 To package faster, uncheck the shader formats the samples don't use, in **Project Settings > Platforms > Windows**:
 

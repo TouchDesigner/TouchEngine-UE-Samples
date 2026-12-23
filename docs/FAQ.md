@@ -14,7 +14,7 @@ If it doesn't, right-click the `.uproject` file, select **Open with...**, and pi
 
 ### The project doesn't build
 
-The samples project contains C++ code, so it needs the same tools as any C++ Unreal project. Unreal usually says which tool or version is missing. The most common one is Visual Studio: use Visual Studio 2026 (recommended), or Visual Studio 2022 17.14 or newer, with the "Game development with C++" workload. Download it from https://visualstudio.microsoft.com/downloads/.
+The samples project has a C++ module, so it needs the same tools as any C++ Unreal project. Unreal usually says which tool or version is missing. The most common one is Visual Studio: use Visual Studio 2026 (recommended), or Visual Studio 2022 17.14 or newer, with the "Game development with C++" workload. Download it from https://visualstudio.microsoft.com/downloads/.
 
 If Unreal only says that the build failed, build from Visual Studio to see the errors (see [Option B](getting-started.md#option-b-build-from-visual-studio)).
 
@@ -42,15 +42,31 @@ Then rebuild:
 - If you build from Visual Studio, rebuild the solution.
 - If you use a release of the plugin, download the latest one.
 
-### I get an error about the map or lighting when the project opens
+### I had my own changes in the old sample level
 
-Rebuild the lighting: **Build > Build Lighting Only**.
+The gallery replaces the first-person level, its character, and the buttons you had to shoot. They are still in the repository's history, for example in the UE5.7 branch. The `.tox` files and sample Blueprints kept their names, but most of their inputs, outputs and parameters are new.
 
 ## Running the samples
+
+### Nothing happens on a bench
+
+The `.tox` files load on demand. Look at the bench's **Start** button and press **E** or click. The light next to it turns green when the `.tox` is live.
 
 ### The samples seem to load forever
 
 Loading takes a few seconds: TouchEngine starts a separate process, then loads the `.tox`. Expect around 5 to 10 seconds, depending on your hardware. If it never finishes, check the Message Log and the plugin's [Loading .tox files](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/FAQ.md#loading-tox-files) questions.
+
+### The frame rate drops when I click outside Unreal
+
+Unreal slows down while another window is active. Turn off **Editor Preferences > General > Performance > Use Less CPU when in Background**.
+
+### Bench 24 shows no banana
+
+The scan comes from the samples folder of the TouchDesigner installation. Check that it was installed with TouchDesigner.
+
+### The log says a cook timed out when a sample starts
+
+That's normal if it happens once: the first frame of a `.tox` takes the longest. If it repeats, raise **Cook Timeout** in the TouchEngine component.
 
 ### I see several TouchEngine.exe processes in the Task Manager
 
