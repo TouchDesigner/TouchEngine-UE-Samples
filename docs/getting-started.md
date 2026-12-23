@@ -59,6 +59,7 @@ The project has a small C++ module of its own, so Unreal builds that part on fir
    Plugins/
      TouchEngine/
        Binaries/
+       Config/
        Intermediate/
        Resources/
        Source/

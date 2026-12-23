@@ -2,7 +2,7 @@
 
 * **Current Unreal Engine version:** `5.9.x`
 * **Current TouchEngine version:** `2025.33550+`
-* **Current Plugin version:** `1.9.0`
+* **Current Plugin version:** `1.9.1`
 
 This Unreal project is a gallery you can walk through, with 27 commented examples for the TouchEngine for UE plugin: custom parameters, CHOP, TOP and DAT inputs and outputs, sync modes, and Niagara. It ends with The Beam Foundry, a light show driven by a single `.tox`.
 
