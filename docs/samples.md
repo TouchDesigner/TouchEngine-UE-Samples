@@ -483,6 +483,6 @@ The Blueprints are in `Content/TouchEngineSamples/Show/BeamFoundry`. `BP_Show_Be
 | `UESample_Mixed_03_SimpleBlendCubeTextureWFit.tox` | Not used. It is close to bench 20's `.tox`. |
 | `UESample_Niagara_03_Spout.tox`, `SpoutToNiagaraPlayground.toe` | A Spout to Niagara experiment. |
 | `UESample_Other_nDisplay.tox` | For nDisplay setups. |
-| `NS_TouchEngineNiagara`, `NS_TouchEngineNiagaraPassThrough` | The earlier Niagara systems. They keep adding particles while they run; use `NS_ScanCloud` or `NS_TexturePoints` as a starting point instead. |
+| `NS_TouchEngineNiagara`, `NS_TouchEngineNiagaraPassThrough` | The earlier Niagara systems: one particle per pixel of a position texture. `NS_ScanCloud` and `NS_TexturePoints` are the versions the benches use. |
 
 > 💡 If something isn't clear, ask on the [TouchDesigner forum](https://forum.derivative.ca/) so the answer helps everyone.
