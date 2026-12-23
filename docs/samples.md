@@ -451,24 +451,34 @@ The large hall next to the lobby shows a complete use of the plugin: one `.tox` 
 
 ![The Beam Foundry](assets/samples/show_beams.jpg)
 
-`UESample_Show_BeamFoundry.tox` sends the light levels, colours and angles for:
+`UESample_Show_BeamFoundry.tox` plays a 65-second cue sheet and sends:
 
-- 40 panes of glass
-- 52 moving heads
-- 9 ceiling bars
+| Output | Drives |
+|---|---|
+| `top_glass` | The picture across all 40 panes of glass |
+| `top_panes` | Single panes, one pixel each |
+| `chop_heads` | 52 moving heads: colour, level, pan, tilt and zoom |
+| `chop_bars` | 9 ceiling bars |
+| `chop_room` | The haze in the beams and the work lights |
 
 Use the pedestal in the middle of the hall:
 
 | Control | What it does |
 |---|---|
 | Start / stop | Loads or unloads the show. |
-| Next cue | Goes to the next of three cues: the show itself (a 40-second loop), a chase that lights one fixture of each kind at a time, and a still look. |
+| Next cue | Jumps to the next cue of the sheet. |
 | Master | Dims everything: 100, 75, 50, then 25%. |
 | Solo | Shows only the glass, the heads or the bars. You can combine them. |
 
-![The glass at the start of the show](assets/samples/show_glass.jpg)
+![The warm light floods the glass](assets/samples/show_glass.jpg)
 
-The Blueprints are in `Content/TouchEngineSamples/Show/BeamFoundry`. `BP_Show_BeamFoundry` loads the `.tox` and passes its outputs to the lights, and `BP_ShowPedestal` is the control panel. Each control sets one custom parameter of the `.tox` (**Cue**, **Master** and the three solos), so you can test the show in TouchDesigner without Unreal.
+Each control sets one custom parameter of the `.tox`, so you can run and edit the whole show in TouchDesigner without Unreal. The [score](beam-foundry/score.md) lists every cue and explains how to change them.
+
+The **Program** parameter also has a wiring test that lights one fixture of each kind at a time.
+
+> ⚠️ The show has flashing lights. By default it stays under three flashes a second.
+
+The Blueprints are in `Content/TouchEngineSamples/Show/BeamFoundry`. `BP_Show_BeamFoundry` loads the `.tox` and passes its outputs to the lights, and `BP_ShowPedestal` is the control panel.
 
 ## Settings shared by the samples
 

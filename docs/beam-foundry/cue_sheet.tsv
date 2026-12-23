@@ -1,0 +1,79 @@
+seconds	cue	group	look	palette	level	travel_s	fade_s	direction	note
+0.000	Ember	video	ember	ember	1.3	6	0	1	Low drone on C#, nothing above it
+0.000	Ember	pillars	ladder	blue	1	0	0	1	
+0.000	Ember	girder	dark		1	0	0	1	
+0.000	Ember	rear	dark		1	0	0	1	
+0.000	Ember	front	dark		1	0	0	1	
+0.000	Ember	bars	dark		1	0	0	1	
+0.000	Ember	haze	hold		0.7	0	0	1	
+7.636	Rise	rear	needles	blue	0.8	7	0	1	The drone climbs to F#
+7.636	Rise	haze	hold		0.75	0	4	1	
+15.273	Pressure	video	curtain	violet	0.7	7.6	4	1	G#, then A. The upper layer grows
+15.273	Pressure	front	needles	violet	0.7	5	0	1	
+15.273	Pressure	bars	glow	blue	0.12	6	0	1	
+22.909	Light turns	girder	sway	ice	0.5	2	1	1	B: the last step. The top of the mix opens
+22.909	Light turns	rear	fan	blue	0.55	0	3	1	
+22.909	Light turns	front	fan	violet	0.5	0	3	-1	
+22.909	Light turns	video	curtain	red	0.85	2	3	1	
+25.200	Far voice	video	ghost	red	0.9	0	1.2	1	A distant voice, four seconds
+30.545	Hold	pillars	converge	ice	0.75	5	1.4	1	Last phrase of the drone
+30.545	Hold	girder	converge	ice	0.7	5	1.4	1	
+30.545	Hold	rear	converge	ice	0.7	5	1.4	1	
+30.545	Hold	front	converge	violet	0.7	5	1.4	1	
+30.545	Hold	video	curtain	ice	0.5	0	1.2	-1	
+30.545	Hold	bars	press	ice	0.35	2.8	0	1	
+30.545	Hold	haze	hold		0.8	0	2	1	
+33.410	Break	pillars	strike	white	1	0	0	1	First drum fill, five hits
+33.410	Break	girder	strike	white	1	0	0	1	
+33.410	Break	rear	strike	white	1	0	0	1	
+33.410	Break	front	strike	white	1	0	0	1	
+33.410	Break	video	dark		1	0	0	1	
+33.410	Break	bars	strike	white	0.8	0	0	1	
+34.363	Riff	video	riff	red	1	0	0	1	The bass stops. The riff is alone
+34.363	Riff	pillars	dark		0	0	0.5	1	
+34.363	Riff	girder	riff	red	0.7	0	0.3	1	
+34.363	Riff	rear	dark		0	0	0.8	1	
+34.363	Riff	front	dark		0	0	0.8	1	
+34.363	Riff	bars	dark		1	0	0	1	
+34.363	Riff	haze	hold		0.55	0	2	1	
+38.182	Riff answers	rear	riff	ember	0.6	0	0	1	Second time through
+38.182	Riff answers	video	riff	ember	1	0	0.5	-1	
+42.000	Single hit	pillars	strike	white	1	0	0	1	Two drum hits, then the riff again
+42.000	Single hit	front	strike	ice	0.9	0	0	1	
+42.000	Single hit	bars	strike	white	0.7	0	0	1	
+42.000	Single hit	video	riff	red	1	0	0	1	
+42.000	Single hit	rear	riff	red	0.6	0	0	1	
+45.818	Wind	pillars	vortex	blue	0.4	8	1	1	Fourth time. The room starts to turn
+45.818	Wind	front	vortex	blue	0.35	8	1	1	
+45.818	Wind	video	riff	violet	1	0	0	1	
+45.818	Wind	haze	hold		0.9	0	2	1	
+47.728	Fill	pillars	strike	white	1	0	0	1	Nine drum hits up to the drop
+47.728	Fill	girder	strike	ice	1	0	0	1	
+47.728	Fill	rear	strike	white	1	0	0	1	
+47.728	Fill	front	strike	ice	1	0	0	1	
+47.728	Fill	bars	strike	white	0.9	0	0	1	
+47.728	Fill	video	ember	white	0.3	1.6	0	1	
+49.636	Storm	pillars	vortex	ice	1	16	0	1	Bass and drums in full
+49.636	Storm	girder	vortex	ice	0.9	16	0	1	
+49.636	Storm	rear	vortex	blue	1	16	0	1	
+49.636	Storm	front	vortex	blue	1	16	0	1	
+49.636	Storm	video	storm	blue	1	0	0	1	
+49.636	Storm	bars	kick	ice	0.7	0	0	1	
+49.636	Storm	haze	hold		1	0	0	1	
+53.454	Cross wind	girder	cross	ice	1	0	0.25	1	Second phrase
+53.454	Cross wind	rear	fan	violet	1	0	0.25	1	
+53.454	Cross wind	front	fan	ice	1	0	0.25	-1	
+53.454	Cross wind	video	storm	violet	1	0	0.5	1	
+53.454	Cross wind	bars	run	ice	0.8	0	0	1	
+57.272	Flood	video	flood	red	1	3	0.2	1	Third phrase. The warm light takes the glass
+57.272	Flood	pillars	burst	red	1	0	0.25	1	
+57.272	Flood	girder	burst	red	0.9	0	0.25	1	
+57.272	Flood	rear	fan	red	1	0	0.25	1	
+57.272	Flood	front	fan	ember	1	0	0.25	-1	
+57.272	Flood	bars	kick	red	0.7	0	0	1	
+61.091	Daybreak	pillars	vortex	ember	1	8	0.25	-1	Last phrase before the voice
+61.091	Daybreak	girder	vortex	white	0.9	8	0.25	-1	
+61.091	Daybreak	rear	vortex	ice	1	8	0.25	-1	
+61.091	Daybreak	front	burst	ember	1	0	0.25	1	
+61.091	Daybreak	video	dawn	ember	1	0	0.3	1	
+61.091	Daybreak	bars	run	white	0.9	0	0	1	
