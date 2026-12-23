@@ -21,6 +21,8 @@ The files are in `Content/TouchEngineSample/ToxAssets`. They were saved with Tou
 
 Drag a `.tox` into TouchDesigner and go inside it. It runs without Unreal: inputs have a stand-in value until something is connected.
 
+To see the samples side by side, open `TouchDesigner/workspace.toe`. It links to the `.tox` files, except the one of The Beam Foundry.
+
 After a change, save the component over the same file. In Unreal, press **Reset** on the bench to load it again. If you added or renamed an input, output or parameter, also reload the `.tox` in the TouchEngine component's Details panel.
 
 ## How the networks are built
@@ -153,14 +155,14 @@ Bench 16.
 
 | | |
 |---|---|
-| Parameters | `Resolution` (integer, samples in the path), `Generate` (pulse) |
+| Parameters | `Resolution` (integer, samples in the path, 100 to 10,000), `Generate` (pulse) |
 | Outputs | `out_path` (tx, ty, tz, all samples), `out_position` (tx, ty, tz, 1 sample) |
 
 Three patterns make the path. `out_position` travels along it in 20 seconds.
 
 ### UESample_CHOP_07_RGBLight
 
-Bench 17. Input `in_brightness`, parameter `Period`, output `out_rgb` (r, g, b). A slow noise makes the colour, and `math_brightness` multiplies it by the input.
+Bench 17. Input `in_brightness`, parameter `Period`, output `out_rgb` (r, g, b, 1 sample). A slow noise makes the colour, and `math_brightness` multiplies it by the input.
 
 ## DATs
 
@@ -195,11 +197,11 @@ Bench 21.
 | Parameters | `File`, `Play`, `Loop` (toggle), `Speed`, `Position` (float), `Seek` (pulse) |
 | Outputs | `out_movie` (TOP), `out_state` (CHOP: seconds, length, playing, loop, width, height) |
 
-The movie never runs by itself. `speed_playhead` counts the seconds, and the movie shows the frame at that time. That is why pausing, seeking and changing speed are all exact.
+The movie never runs by itself. `speed_playhead` counts the seconds, and the movie shows the frame at that time. That is why pausing, seeking and changing speed are all exact. Until `File` is set, a picture from the TouchDesigner installation stands in.
 
 ### UESample_Mixed_04_PointGenerator
 
-Bench 22. Parameters `Count`, `Seed` and `Speed`. Output `out_points` (tx, ty, level; one sample for each light).
+Bench 22. Parameters `Count`, `Seed` and `Speed`. Output `out_points` (tx, ty, level; one sample for each light). `speed_time` turns `Speed` into a running time, so a new speed never makes the lights jump.
 
 ### UESample_Mixed_05_SpringData
 
@@ -231,7 +233,7 @@ Bench 25. `glsl_positions` holds 64 x 64 points of a rising plume. Parameters `N
 
 ### UESample_Niagara_03_Spout
 
-No bench. Receives a position texture over Spout from another TouchDesigner process on the same computer, and returns it as `out_positions`. Start `SpoutToNiagaraPlayground.toe` first.
+No bench. Receives a position texture over Spout from another TouchDesigner process on the same computer, and returns it as `out_positions`. Start `TouchDesigner/SpoutToNiagaraPlayground.toe` first.
 
 ## Sync and nDisplay
 
@@ -241,7 +243,9 @@ Bench 26. `in_frame` carries Unreal's frame number. `glsl_dial` draws it (`out_d
 
 ### UESample_Other_nDisplay
 
-No bench. Each node renders its own part of a picture (`Cropleft`, `Cropright`) at the `Time` that Unreal sends. A split or late node shows as a break in the picture. Input `in_position`, outputs `out_image` and `out_state`.
+No bench. Each node renders its own part of a picture (`Cropleft`, `Cropright`, from 0 to 1) at the `Time` that Unreal sends. `Resolution` is the size of the full picture. A split or late node shows as a break in the picture. Input `in_position`, outputs `out_image` and `out_state` (CHOP, the values the node used).
+
+`TouchDesigner/workspaceEngine.toe` tests it without Unreal: two Engine COMPs each play one half of the picture.
 
 ## The Beam Foundry
 

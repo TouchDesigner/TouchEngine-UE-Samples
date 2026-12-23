@@ -78,10 +78,10 @@ If Unreal crashes, some TouchEngine processes can be left running. End them from
 
 ### My packaged project has no `.tox` files
 
-The `.tox` files aren't Unreal assets, so they must be listed in **Project Settings > Packaging > Additional Non-Asset Directories to Copy**. The sample project already lists `TouchEngineSample/ToxAssets`. If you copy samples into your own project, add your `.tox` folder there too.
+The `.tox` files aren't Unreal assets, so they must be listed in **Project Settings > Packaging > Additional Non-Asset Directories to Copy**. The sample project already lists `TouchEngineSample/ToxAssets`. If you copy samples into your own project, add your `.tox` folder there too. The screenshot shows another project, with a folder named `TDToxFiles`.
 
 ![Additional Non-Asset Directories To Copy](assets/additional_non_assets_dir.png?raw=true "Additional Non-Asset Directories To Copy")
 
 ### Packaging the samples takes a long time
 
-Uncheck the shader formats the samples don't use. See [Package the project](getting-started.md#package-the-project).
+Most of the time goes into compiling shaders, and the next build is faster. The project already leaves out the shader formats it doesn't need. In your own project, uncheck them too: see [Package the project](getting-started.md#package-the-project).
