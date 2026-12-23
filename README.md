@@ -33,6 +33,7 @@ The [Getting Started](docs/getting-started.md) page covers the other ways to bui
 
 * [Getting Started](docs/getting-started.md): clone, build and update the project.
 * [Samples Documentation](docs/samples.md): how to use the gallery, what each bench shows, and where to find its `.tox` and Blueprint.
+* [The .tox files](docs/tox-files.md): the inputs, parameters and outputs of each `.tox`, and how the networks are built.
 * [FAQ](docs/FAQ.md)
 
 For the plugin itself (installation, features, sync modes, packaging), see the [plugin documentation](https://github.com/TouchDesigner/TouchEngine-UE/).

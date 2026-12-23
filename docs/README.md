@@ -1,4 +1,5 @@
 * [Getting Started](getting-started.md)
 * [Samples Documentation](samples.md)
+* [The .tox files](tox-files.md)
 * [FAQ](FAQ.md)
 * [Plugin documentation](https://github.com/TouchDesigner/TouchEngine-UE/)

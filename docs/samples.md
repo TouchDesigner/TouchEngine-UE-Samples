@@ -51,9 +51,15 @@ Nothing loads until you press Start. The first load takes a few seconds.
 
 > ⚠️ The two folders have similar names: `TouchEngineSample` holds the samples, `TouchEngineSamples` holds the gallery around them.
 
-In the Outliner, the benches are in the `Gallery` folder, with one subfolder for each wing. To read a sample's Blueprint, press Inspect on its bench to get the name, or find it below. The graphs are commented. All sample Blueprints derive from `BP_TE_Base`, which holds the TouchEngine component and the code they share: loading, prompts, sliders and screens.
+In the Outliner, the benches are in the `Gallery` folder, with one subfolder for each wing. To read a sample's Blueprint, press Inspect on its bench to get the name, or find it below. All sample Blueprints derive from `BP_TE_Base`, which holds the TouchEngine component and the code they share: loading, prompts, sliders and screens.
 
-To open the `.tox` of a sample, select its actor and look at **Tox Asset** in the Details panel, or drop the file listed below in TouchDesigner. The networks are annotated.
+The Blueprints explain themselves:
+
+- Point at a Blueprint in the Content Browser to read what it is for.
+- Every graph has comments.
+- Functions and variables have a tooltip in the **My Blueprint** panel. Variables are grouped: **Controls** are the values set on the bench, **Live values** come from TouchEngine or change by themselves, and **Parts**, **Screens** and **Materials** are what the Blueprint moves or draws on.
+
+To open the `.tox` of a sample, select its actor and look at **Tox Asset** in the Details panel, or drop the file listed below in TouchDesigner. The [.tox files page](tox-files.md) lists the inputs, parameters and outputs of each one, and explains how the networks are built.
 
 The inputs and outputs of the `.tox` files start with `in_` and `out_`. The Blueprint nodes use the same names.
 
