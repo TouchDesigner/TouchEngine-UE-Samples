@@ -254,11 +254,13 @@ No bench. Each node renders its own part of a picture (`Cropleft`, `Cropright`, 
 | Output | Content |
 |---|---|
 | `top_glass` | 1120 x 800, 16-bit float: the picture across all 40 panes |
-| `top_panes` | 40 x 1, 32-bit float: one pixel for each pane, added over the picture |
-| `chop_heads` | r, g, b, dimmer, pan, tilt, zoom; 52 samples, one for each head |
-| `chop_bars` | r, g, b, dimmer; 9 samples, one for each ceiling bar |
+| `top_bars` | 128 x 9, 16-bit float: the light along each ceiling bar, from the stage to the back of the hall |
+| `top_panes` | 40 x 1, 32-bit float: one pixel for each pane, added over the picture. Only programs 1 and 2 use it. |
+| `chop_heads` | r, g, b, dimmer (0 to 1, a flash goes up to 2), pan, tilt, zoom; 52 samples, one for each head |
+| `chop_bars` | r, g, b, dimmer (the light a bar gives to the room), drop (cm below the place where the bar hangs when it is raised); 9 samples, one for each ceiling bar |
+| `chop_windows` | r, g, b; 3 samples: the average colour of the left, middle and right part of the picture. It drives the light that falls through each window. |
 | `chop_room` | haze, house (the work lights) |
-| `chop_clock` | seconds, beats |
+| `chop_clock` | seconds, beats, phase (0 to 1 over the whole show). The crowd sways with the phase. |
 
 ### From cue to light
 
@@ -268,12 +270,22 @@ No bench. Each node renders its own part of a picture (`Cropleft`, `Cropright`, 
 4. **Hits.** `table_hits` holds the drum hits, bass steps and notes. Each kind fades out with its own time from `table_kinds`.
 5. **Lights.** The `fixtures` component turns this into 52 heads and 9 bars.
 6. **Glass.** `glsl_glass` draws the picture. Its uniforms come straight from CHOPs.
+7. **Waves.** A drum hit crosses the glass, reaches the lamps, then runs along the ceiling. `glsl_waves` holds that one rule. `glsl_glass`, `glsl_lamps` and `glsl_bars` all share it, so the whole room moves as one. `glsl_flash` does the same for the flashes.
+8. **Moves.** A real head needs time to turn, so light and movement are separate. Each group has two more rows playing: the position it goes to, and the one it comes from. A dark head leaves before its cue.
 
 ### How a look works
 
-Inside `fixtures`, the network makes a set of signals for every light, such as `pan_side`, `tilt_swing` or `dim_snare_even`. `table_looks` has one row for each look and one column for each signal. Every signal is multiplied by the number in its column, and the results are added up.
+Inside `fixtures`, the network makes a set of signals for every light, such as `pan_side`, `tilt_swing` or `dim_snare`. `table_looks` has one row for each look and one column for each signal. Every signal is multiplied by the number in its column, and the results are added up.
 
-So a look is a row of numbers. To make one, copy a row of `table_looks`, give it a new name, change the numbers, and use the name in `table_cues`. No code is needed. The glass scenes are different: they are part of the shader `glsl_glass_pixel`.
+So a look is a row of numbers. To make one, copy a row of `table_looks`, give it a new name, change the numbers, and use the name in `table_cues`. No code is needed. Add the row at the end of the table: the shaders know the glass scenes and the flash patterns by their row number (1 to 14).
+
+The glass scenes are different: they are functions in `glsl_glass_main`.
+
+To keep red beams red, avoid two things. The `hot_` columns mix a colour with white, which turns red into pink: keep them near 0 in a red look. A fade between red and blue is pink as well: set `fade` to 0 in `table_cues`, so that the colour changes on the beat.
+
+`blink` works for the lamps only: at 1, every lamp of the look twinkles at random. It is dim, lights up on a sixteenth note, and fades over the next two.
+
+The circles are looks too. Every beam goes through a ring in front of the windows: `ring` is its radius in cm, and `twist` is how far around the ring each beam is turned. 0 makes a tunnel, 0.25 weaves a circle, and 0.5 sends every beam through one point, a star. `two_rings` gives each side of the room its own ring.
 
 ### Tables
 
@@ -282,7 +294,8 @@ So a look is a row of numbers. To make one, copy a row of `table_looks`, give it
 | `table_cues` | The cue sheet |
 | `table_hits`, `table_kinds` | The hits, and how long each kind glows |
 | `table_palette` | The colours, by name |
-| `table_groups`, `table_panes` | The groups of lights, and the place of each pane |
+| `table_groups` | The groups of the cue sheet |
+| `table_panes` | The place and size of each pane, for the flashes |
 | `fixtures/table_looks` | The looks |
 | `fixtures/table_fixtures` | The place of each light |
 
@@ -296,4 +309,6 @@ So a look is a row of numbers. To make one, copy a row of `table_looks`, give it
 | **Trim (s)** | Shift the lights against a sound that plays somewhere else. Positive makes them earlier. |
 | **Program** (`Cue`) | 0 the show, 1 one fixture of each kind at a time, 2 everything in white with the work lights on, 3 black |
 | **Master**, **Solo glass / heads / bars** | Dim everything, or show only some groups |
-| **Fast Flashes** | Play every hit of the drum fills. See the warning in the [score](beam-foundry/score.md#change-the-show). |
+| **Flashes** | How strong and how many flashes chase over the panes, the lamps and the ceiling bars: 0 is off, 1 is the cue sheet, 2 is the most. The `flash` rows of `table_cues` choose the pattern. |
+| **Fast Flashes** | The lights go dark between the hits of a drum fill. See the warning in the [score](beam-foundry/score.md#change-the-show). |
+| **Glass Resolution** | 1 draws the glass at 1120 x 800, 2 and 3 at two and three times that size. Use more for films. |

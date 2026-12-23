@@ -1,79 +1,109 @@
-seconds	cue	group	look	palette	level	travel	fade	direction	note
-0.000	Ember	video	ember	amber	1.3	6	0	1	Low drone on C#, nothing above it
-0.000	Ember	pillars	ladder	blue	1	0	0	1	
-0.000	Ember	girder	dark	none	0	0	0	1	
-0.000	Ember	rear	dark	none	0	0	0	1	
-0.000	Ember	front	dark	none	0	0	0	1	
-0.000	Ember	bars	dark	none	0	0	0	1	
-0.000	Ember	haze	dark	none	0.7	0	0	1	
-7.636	Rise	rear	needles	blue	0.8	7	0	1	The drone climbs to F#
-7.636	Rise	haze	dark	none	0.75	0	4	1	
-15.273	Pressure	video	curtain	violet	0.7	7.6	4	1	G#, then A. The upper layer grows
-15.273	Pressure	front	needles	violet	0.7	5	0	1	
-15.273	Pressure	bars	glow	blue	0.12	6	0	1	
-22.909	Light turns	girder	sway	ice	0.5	2	1	1	B: the last step. The top of the mix opens
-22.909	Light turns	rear	fan	blue	0.55	0	3	1	
-22.909	Light turns	front	fan_snare	violet	0.5	0	3	-1	
-22.909	Light turns	video	curtain	red	0.85	2	3	1	
-25.200	Far voice	video	ghost	red	0.9	0	1.2	1	A distant voice, four seconds
-30.545	Hold	pillars	converge	ice	0.75	5	1.4	1	Last phrase of the drone
-30.545	Hold	girder	converge	ice	0.7	5	1.4	1	
-30.545	Hold	rear	converge	ice	0.7	5	1.4	1	
-30.545	Hold	front	converge	violet	0.7	5	1.4	1	
-30.545	Hold	video	curtain	ice	0.5	0	1.2	-1	
-30.545	Hold	bars	press	ice	0.35	2.8	0	1	
-30.545	Hold	haze	dark	none	0.8	0	2	1	
-33.410	Break	pillars	strike	white	1	0	0	1	First drum fill, five hits
-33.410	Break	girder	strike	white	1	0	0	1	
-33.410	Break	rear	strike_up	white	1	0	0	1	
-33.410	Break	front	strike_up	white	1	0	0	1	
-33.410	Break	video	dark	none	0	0	0	1	
-33.410	Break	bars	strike	white	0.8	0	0	1	
-34.363	Riff	video	riff	red	1	0	0	1	The bass stops. The riff is alone
-34.363	Riff	pillars	dark	none	0	0	0.5	1	
-34.363	Riff	girder	riff	red	0.7	0	0.3	1	
-34.363	Riff	rear	dark	none	0	0	0.8	1	
-34.363	Riff	front	dark	none	0	0	0.8	1	
-34.363	Riff	bars	dark	none	0	0	0	1	
-34.363	Riff	haze	dark	none	0.55	0	2	1	
-38.182	Riff answers	rear	riff_up	amber	0.6	0	0	1	Second time through
-38.182	Riff answers	video	riff	amber	1	0	0.5	-1	
-42.000	Single hit	pillars	strike	white	1	0	0	1	Two drum hits, then the riff again
-42.000	Single hit	front	strike_up	ice	0.9	0	0	1	
-42.000	Single hit	bars	strike	white	0.7	0	0	1	
-42.000	Single hit	video	riff	red	1	0	0	1	
-42.000	Single hit	rear	riff_up	red	0.6	0	0	1	
-45.818	Wind	pillars	vortex	blue	0.4	8	1	1	Fourth time. The room starts to turn
-45.818	Wind	front	vortex	blue	0.35	8	1	1	
-45.818	Wind	video	riff	violet	1	0	0	1	
-45.818	Wind	haze	dark	none	0.9	0	2	1	
-47.728	Fill	pillars	strike	white	1	0	0	1	Nine drum hits up to the drop
-47.728	Fill	girder	strike	ice	1	0	0	1	
-47.728	Fill	rear	strike_up	white	1	0	0	1	
-47.728	Fill	front	strike_up	ice	1	0	0	1	
-47.728	Fill	bars	strike	white	0.9	0	0	1	
-47.728	Fill	video	ember	white	0.3	1.6	0	1	
-49.636	Storm	pillars	vortex	ice	1	16	0	1	Bass and drums in full
-49.636	Storm	girder	vortex	ice	0.9	16	0	1	
-49.636	Storm	rear	vortex	blue	1	16	0	1	
-49.636	Storm	front	vortex	blue	1	16	0	1	
-49.636	Storm	video	storm	blue	1	0	0	1	
-49.636	Storm	bars	kick	ice	0.7	0	0	1	
-49.636	Storm	haze	dark	none	1	0	0	1	
-53.454	Cross wind	girder	cross	ice	1	0	0.25	1	Second phrase
-53.454	Cross wind	rear	fan	violet	1	0	0.25	1	
-53.454	Cross wind	front	fan_snare	ice	1	0	0.25	-1	
-53.454	Cross wind	video	storm	violet	1	0	0.5	1	
-53.454	Cross wind	bars	run	ice	0.8	0	0	1	
-57.272	Flood	video	flood	red	1	3	0.2	1	Third phrase. The warm light takes the glass
-57.272	Flood	pillars	burst	red	1	0	0.25	1	
-57.272	Flood	girder	burst	red	0.9	0	0.25	1	
-57.272	Flood	rear	fan	red	1	0	0.25	1	
-57.272	Flood	front	fan_snare	amber	1	0	0.25	-1	
-57.272	Flood	bars	kick	red	0.7	0	0	1	
-61.091	Daybreak	pillars	vortex	amber	1	8	0.25	-1	Last phrase before the voice
-61.091	Daybreak	girder	vortex	white	0.9	8	0.25	-1	
-61.091	Daybreak	rear	vortex	ice	1	8	0.25	-1	
-61.091	Daybreak	front	burst_up	amber	1	0	0.25	1	
-61.091	Daybreak	video	dawn	amber	1	0	0.3	1	
-61.091	Daybreak	bars	run	white	0.9	0	0	1	
+seconds	cue	group	look	palette	level	travel	fade	early	move	direction	note
+0.000	Ember	video	ember	amber	1.3	6	0	0.5	1	1	Low drone on C#, nothing above it
+0.000	Ember	pillars	ladder	blue	1	0	0	0	0	1	
+0.000	Ember	girder	dark	none	0	0	0	0	0	1	
+0.000	Ember	rear	dark	none	0	0	0	0	0	1	
+0.000	Ember	front	dark	none	0	0	0	0	0	1	
+0.000	Ember	bars	dark	none	0	0	0	0	0	1	
+0.000	Ember	haze	dark	none	0.7	0	0	0.5	1	1	
+0.000	Ember	flash	dark	none	0	1	0	0	1	1	
+7.619	Rise	haze	dark	none	0.75	0	4	0.5	1	1	The drone climbs to F#
+9.524	Arpeggio	rear	needles	blue	0.8	5.5	0	1.6	1.6	1	Fast high notes come up under the drone. With them, beams shoot to the ceiling, one by one
+15.238	Pressure	video	curtain	violet	0.7	7.6	4	0.5	1	1	G#, then A. The upper layer grows
+15.238	Pressure	front	needles	violet	0.7	4.9	0	1.6	1.6	1	
+15.238	Pressure	bars	glow	blue	0.3	6	0	0.5	1	1	
+20.952	Flicker	rear	flicker	blue	0.8	0	1.9	0	0	1	All beams stand. Now they twinkle with the fast notes, each one for itself
+20.952	Flicker	front	flicker	violet	0.7	0	1.9	0	0	1	
+22.857	Light turns	girder	sway	ice	0.5	2	1	1.2	1.2	1	B: the last step. The top of the mix opens
+22.857	Light turns	video	curtain	red	0.85	2	2.2	0.5	1	1	
+25.143	Far voice	video	ghost	red	0.9	0	1.2	0.5	1	1	A distant voice, four seconds
+30.476	Hold	pillars	converge	ice	0.75	5	1.4	0.9	2.4	1	Last phrase of the drone. All beams lean in and meet in the middle. The bars come down a little
+30.476	Hold	girder	converge	ice	0.7	5	1.4	0.9	2.4	1	
+30.476	Hold	rear	converge	ice	0.7	5	1.4	0.9	2.4	1	
+30.476	Hold	front	converge	violet	0.7	5	1.4	0.9	2.4	1	
+30.476	Hold	video	curtain	ice	0.5	0	1.2	0.5	1	-1	
+30.476	Hold	bars	press	ice	0.6	2.6	0	0	2.7	1	
+30.476	Hold	haze	dark	none	0.8	0	2	0.5	1	1	
+33.334	Break	video	rings	frost	1	0	0	0	1	1	First drum fill. The lamps are dark and travel: the glass and the ceiling play the five hits
+33.334	Break	bars	ceiling	frost	1	0	0	0	0	1	
+33.334	Break	pillars	circles_side	none	0	0	0	0	2.6	1	
+33.334	Break	girder	circles	none	0	0	0	0	2.6	1	
+33.334	Break	rear	circles_up	none	0	0	0	0	2.6	1	
+33.334	Break	front	circles_up	none	0	0	0	0	2.6	-1	
+33.334	Break	flash	sparkle	frost	0.8	1	0	0	1	1	
+34.285	Bars alone	bars	keys	frost	1	0	0.1	0.9	2.8	1	The bass stops. The ceiling plays the first bar of the riff alone, and its light falls down the glass
+34.285	Bars alone	video	fall	frost	1	0	0.3	0	1	1	
+34.285	Bars alone	haze	dark	none	0.8	0	1	0.5	1	1	
+34.285	Bars alone	flash	dark	none	0	1	0	0	1	1	
+36.190	Riff	video	eclipse	red	1.8	0	0	0	1	1	The notes go around the rim of an eclipse. The beams circle with them, the pillars included
+36.190	Riff	pillars	circles_side	red	1.4	0	0.1	0	1	1	
+36.190	Riff	girder	circles	red	1.4	0	0.1	0	1	1	
+36.190	Riff	rear	circles_up	red	1.4	0	0.1	0	1	1	
+36.190	Riff	bars	keys	red	1	0	0	0	1	1	
+36.190	Riff	flash	chase_side	red	0.7	2	0	0	1	1	
+38.095	Riff answers	video	eclipse	amber	1.25	0.2	0.5	0	1	-1	Second time. The other way round, and the front row joins in
+38.095	Riff answers	girder	circles	amber	1	0	0.5	0	1	1	
+38.095	Riff answers	rear	circles_up	amber	1	0	0.5	0	1	1	
+38.095	Riff answers	front	circles_up	amber	1	0	0.5	0	1	-1	
+38.095	Riff answers	pillars	circles_side	amber	1	0	0.5	0	1	1	
+38.095	Riff answers	bars	keys	amber	0.8	0	0.5	0	1	1	
+38.095	Riff answers	flash	chase_up	amber	0.8	2	0	0	1	1	
+41.905	Riff back	video	eclipse	red	1.25	0.5	0	0	1	1	Two drum hits, and red again. All beams weave one circle around the eclipse, and it tightens
+41.905	Riff back	pillars	iris	red	1	3.7	0	0	1.9	1	
+41.905	Riff back	girder	iris	red	1	3.7	0	0	1.9	1	
+41.905	Riff back	rear	iris	red	1	3.7	0	0	1.9	1	
+41.905	Riff back	front	iris	red	1	3.7	0	0	1.9	1	
+41.905	Riff back	bars	keys	red	0.8	0	0	0	1	1	
+41.905	Riff back	flash	strike	amber	1	1	0	0	1	1	A burst from the middle of the wall over the lamps to the ceiling. The harder the hit, the further it gets
+42.381	Riff back	flash	sparkle	red	0.6	1	0	0	1	1	
+45.714	Wind	video	eclipse	violet	1.3	0.9	0	0	1	1	Fourth time. Two circles, woven against each other, open wide
+45.714	Wind	pillars	weave	blue	1	1.9	0	0	0.9	1	
+45.714	Wind	front	weave	blue	1	1.9	0	0	0.9	1	
+45.714	Wind	girder	weave	violet	1	1.9	0	0	0.9	-1	
+45.714	Wind	rear	weave	violet	1	1.9	0	0	0.9	-1	
+45.714	Wind	bars	keys	violet	0.8	0	0	0	1	1	
+45.714	Wind	haze	dark	none	0.9	0	2	0.5	1	1	
+45.714	Wind	flash	chase_side	violet	0.9	1	0	0	1	-1	
+47.620	Fill	video	rings	frost	1	0	0	0	1	-1	Nine drum hits up to the drop. Everything closes on the middle: glass, beams, ceiling. The beams end in a star
+47.620	Fill	pillars	gather	frost	1	1.75	0	0	0.3	1	
+47.620	Fill	girder	gather	frost	1	1.75	0	0	0.3	-1	
+47.620	Fill	rear	gather	blue	1	1.75	0	0	0.3	-1	
+47.620	Fill	front	gather	blue	1	1.75	0	0	0.3	1	
+47.620	Fill	bars	ceiling	frost	1	0	0	0.9	2.8	1	
+47.620	Fill	flash	strike	frost	1	1	0	0	1	1	
+49.523	Storm	pillars	vortex_snare	frost	1	2.8	0	0	0.3	1	The drop. Bass and drums in full. The star opens into one great circle
+49.523	Storm	girder	vortex_snare	frost	1	2.8	0	0	0.3	1	
+49.523	Storm	rear	vortex	blue	1	2.8	0	0	0.3	1	
+49.523	Storm	front	vortex	blue	1	2.8	0	0	0.3	1	
+49.523	Storm	video	storm	blue	1.35	0	0	0.5	1	1	
+49.523	Storm	bars	swirl	blue	0.9	0	0	0	2.8	1	
+49.523	Storm	haze	dark	none	1	0	0	0.5	1	1	
+49.523	Storm	flash	chase_mix	ice	1	2	0	0	1	1	Lines of single panes and lamps run up and across the wall
+52.381	Storm alone	pillars	eyes	none	0	60	0.25	0	0.95	1	The last two beats of the phrase. The beams go dark and travel: the storm has the room for itself
+52.381	Storm alone	girder	eyes_snare	none	0	60	0.25	0	0.95	-1	
+52.381	Storm alone	rear	eyes	none	0	60	0.25	0	0.95	-1	
+52.381	Storm alone	front	eyes_snare	none	0	60	0.25	0	0.95	1	
+52.381	Storm alone	video	storm	blue	2.2	0	0.4	0.5	1	1	
+52.381	Storm alone	flash	dark	none	0	1	0	0	1	1	
+53.333	Two storms	pillars	eyes	violet	1	3.7	0	0	0.05	1	Second phrase. Two circles, one on each side, are there at once. Both close
+53.333	Two storms	girder	eyes_snare	frost	1	3.7	0	0	0.05	-1	
+53.333	Two storms	rear	eyes	violet	1	3.7	0	0	0.05	-1	
+53.333	Two storms	front	eyes_snare	frost	1	3.7	0	0	0.05	1	
+53.333	Two storms	video	storm	violet	1.7	0	0.2	0.5	1	1	
+53.333	Two storms	bars	swirl	violet	0.9	0	0.1	0	1	-1	
+53.333	Two storms	flash	chase_mix	violet	1	2	0	0	1	-1	
+57.142	Flood	video	flood	red	1.1	2.2	0	0.5	1	1	Third phrase. A cut to red. The warm light fills the wall under an arch of beams: red on the kicks, amber on the snares
+57.142	Flood	pillars	arch	red	1	3.8	0	0.2	1.6	1	
+57.142	Flood	girder	arch_snare	amber	1	3.8	0	0.2	1.6	1	
+57.142	Flood	rear	arch	red	1	3.8	0	0.2	1.6	1	
+57.142	Flood	front	arch_snare	amber	1	3.8	0	0.2	1.6	1	
+57.142	Flood	bars	ceiling	red	0.9	0	0	0	2.8	1	
+57.142	Flood	flash	chase_up	amber	0.9	1	0	0	1	1	
+60.952	Daybreak	pillars	close	amber	1	3.2	0.6	0	0.4	1	Last phrase. The arch closes into one star, on the two lights
+60.952	Daybreak	girder	close	amber	1	3.2	0.6	0	0.4	1	
+60.952	Daybreak	rear	close	amber	1	3.2	0.6	0	0.4	1	
+60.952	Daybreak	front	close	amber	1	3.2	0.6	0	0.4	1	
+60.952	Daybreak	video	dawn	amber	1.1	3.3	0.6	0.5	1	1	
+60.952	Daybreak	bars	lift	amber	0.8	0	0.6	0	3.6	1	
+60.952	Daybreak	flash	sparkle	amber	0.7	1	0	0	1	1	
+62.857	Daybreak	flash	dark	none	0	1	0	0	1	1	No flashes over the last star

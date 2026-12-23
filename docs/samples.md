@@ -463,10 +463,13 @@ The large hall next to the lobby shows a complete use of the plugin: one `.tox` 
 | Output | Drives |
 |---|---|
 | `top_glass` | The picture across all 40 panes of glass |
-| `top_panes` | Single panes, one pixel each |
+| `top_bars` | The light along the 9 ceiling bars, one row each |
+| `top_panes` | Single panes, one pixel each. Only the test programs use it. |
 | `chop_heads` | 52 moving heads: colour, level, pan, tilt and zoom |
-| `chop_bars` | 9 ceiling bars |
+| `chop_bars` | 9 ceiling bars: the light they give to the room, and their height |
+| `chop_windows` | The light that falls through the three windows |
 | `chop_room` | The haze in the beams and the work lights |
+| `chop_clock` | The time of the show. The crowd sways with it. |
 
 Use the pedestal in the middle of the hall:
 
@@ -483,15 +486,26 @@ Each control sets one custom parameter of the `.tox`, so you can run and edit th
 
 The **Program** parameter also has a wiring test that lights one fixture of each kind at a time.
 
-> ⚠️ The show has flashing lights. By default it stays under three flashes a second.
+The **Flashes** parameter sets how many panes, lamps and pieces of the ceiling bars flash: 0 is none, 1 is the normal show, 2 is the most.
 
-The Blueprints are in `Content/TouchEngineSamples/Show/BeamFoundry`. `BP_Show_BeamFoundry` loads the `.tox` and passes its outputs to the lights, and `BP_ShowPedestal` is the control panel.
+> ⚠️ The show has flashing lights. Single panes and lamps flash up to eight times a second. Large parts of the picture flash at most 2.5 times a second, and at most three times a second with **Flashes** at 2. **Fast Flashes** goes beyond that.
+
+The Blueprints are in `Content/TouchEngineSamples/Show/BeamFoundry`:
+
+| Blueprint | What it is |
+|---|---|
+| `BP_Show_BeamFoundry` | Loads the `.tox` and passes its outputs to everything else |
+| `BP_MovingHead`, `BP_LedBar` | The lights |
+| `BP_ShowCrowd` | The performer and 98 people, as instances of 14 meshes. The material makes them sway a little. |
+| `BP_ShowPedestal` | The control panel |
+
+The lamps were modelled for this project. The people are made from [MakeHuman](http://www.makehumancommunity.org/) meshes, clothes and hair (CC0).
 
 ## Settings shared by the samples
 
 - **Input Buffer Limit** is 1 in every sample. The plugin's default is 10. In **Independent** mode, a long queue makes the result late: when Unreal is as fast as TouchEngine, the queue stays full and the picture arrives several frames after the input. With 1, TouchEngine always works on the newest input. Keep a longer queue if every input must be processed.
 - **TE Frame Rate** is 60, except for the synchronized components of benches 02 and 26, where it is 240.
-- **Cook timed-out** can appear once in the log when a `.tox` starts, because the first frame takes the longest.
+- **Cook timed-out** can appear once in the log when a `.tox` starts. It does no harm. See the [FAQ](FAQ.md#the-log-says-a-cook-timed-out-when-a-sample-starts).
 
 ## Files without a bench
 

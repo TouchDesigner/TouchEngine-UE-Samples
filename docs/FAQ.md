@@ -66,7 +66,9 @@ The scan comes from the samples folder of the TouchDesigner installation. Check 
 
 ### The log says a cook timed out when a sample starts
 
-That's normal if it happens once: the first frame of a `.tox` takes the longest. If it repeats, raise **Cook Timeout** in the TouchEngine component.
+It does no harm if it happens once, right after the `.tox` has loaded: the first cook takes the longest. Newer versions of the plugin give that cook more time (**First Cook Timeout**, 5 seconds), so update and rebuild the plugin if you see it on every sample.
+
+If it repeats while a sample runs, raise **Cook Timeout** in the TouchEngine component.
 
 ### I see several TouchEngine.exe processes in the Task Manager
 
