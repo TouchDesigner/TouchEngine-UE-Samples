@@ -40,7 +40,7 @@ Two warm lights hold on to each other in the middle of a storm. They are the onl
 | File | Content |
 |---|---|
 | [`cue_sheet.tsv`](cue_sheet.tsv) | What each group does and when. A copy of `table_cues` in the `.tox`. |
-| [`hits.tsv`](hits.tsv) | 149 measured hits: bass steps, drum fills, kicks, snares and riff notes. A copy of `table_hits`. |
+| [`hits.tsv`](hits.tsv) | 143 measured hits: bass steps, drum fills, kicks, snares and riff notes. A copy of `table_hits`. |
 
 The `.tox` holds its own copies, so these files are for reading and for comparing changes.
 
@@ -49,18 +49,28 @@ The `.tox` holds its own copies, so these files are for reading and for comparin
 | `seconds`, `cue` | Start time and name. **Next Cue** jumps between names. |
 | `group` | `video`, `pillars`, `girder`, `rear`, `front`, `bars` or `haze` |
 | `look`, `palette`, `level` | What it does, its colour and its brightness |
-| `travel_s` | Time the look takes to cross the rig, or to open. For the storm: beats per turn. |
-| `fade_s` | Crossfade from the row before |
+| `travel` | Seconds the look takes to cross the rig, or to open. For the storm: beats per turn. |
+| `fade` | Seconds of crossfade from the row before |
 | `direction` | `1` or `-1` |
+| `note` | For people only |
+
+A row stays on until the next row of the same group. `dark` turns a group off. For `haze`, only `level` counts.
+
+| Hits column | Meaning |
+|---|---|
+| `seconds`, `kind`, `level` | When, what and how strong. `fill_fast` hits only play with **Fast Flashes**. |
+| `height`, `place` | For riff notes: how high the column stands, and where, from left to right |
 
 ## Change the show
 
 1. Open the `.tox` in TouchDesigner and turn on **Play**.
-2. Edit `table_cues`, then press **Reset** to read it again.
+2. Edit `table_cues`. The change shows at once.
 3. Use **Next Cue**, or **Position** with **Go to Position**, to check a moment. The same time always gives the same picture.
 4. Save the `.tox`.
 
-To play it with a sound from somewhere else, start both together and correct the difference with **Trim**. To play it once, turn **Loop** off: the room ends dark.
+The looks and colours are tables too. The [.tox files page](../tox-files.md#the-beam-foundry) explains them.
+
+To play it with a sound from somewhere else, start both together and correct the difference with **Trim (s)**: a positive value makes the lights earlier. To play it once, turn **Loop** off: the room ends dark.
 
 > ⚠️ **Fast Flashes** is off by default. The show then stays under three flashes a second. When it is on, the drum fills flash about six times a second, which can trigger seizures in people with photosensitive epilepsy. Warn your audience first.
 

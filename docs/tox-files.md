@@ -29,7 +29,7 @@ After a change, save the component over the same file. In Unreal, press **Reset*
 - **Inputs** start with `in_`, **outputs** with `out_`. Blueprints use these names. The Beam Foundry is the exception: its outputs start with `top_` and `chop_`.
 - **Boxes** group the operators by task, with a title and a short explanation. Every operator also has a comment.
 - **Docked DATs**: a DAT that belongs to one operator, such as a shader or a callback, is docked under it. The shader of `glsl_dial` is `glsl_dial_pixel`.
-- **CHOP networks, not Script CHOPs**: you can follow every value from operator to operator. Python callbacks only run when something happens, such as a pulse. The exceptions are benches 01 and 27, where the point is to slow down or break a frame, and The Beam Foundry.
+- **CHOP networks, not Script CHOPs**: you can follow every value from operator to operator. Python callbacks only run when something happens, such as a pulse. The exceptions are benches 01 and 27, where the point is to slow down or break a frame.
 - **Parameters** have help text: hold the pointer over one to read it. The **About** page of the component has a **Help** button that opens the documentation.
 
 ## Components and parameters
@@ -245,4 +245,51 @@ No bench. Each node renders its own part of a picture (`Cropleft`, `Cropright`) 
 
 ## The Beam Foundry
 
-`UESample_Show_BeamFoundry.tox` holds the whole light show. Its outputs are listed on the [samples page](samples.md#the-beam-foundry).
+`UESample_Show_BeamFoundry.tox` holds the whole light show. The [score](beam-foundry/score.md) describes the cues; this section describes the network.
+
+| Output | Content |
+|---|---|
+| `top_glass` | 1120 x 800, 16-bit float: the picture across all 40 panes |
+| `top_panes` | 40 x 1, 32-bit float: one pixel for each pane, added over the picture |
+| `chop_heads` | r, g, b, dimmer, pan, tilt, zoom; 52 samples, one for each head |
+| `chop_bars` | r, g, b, dimmer; 9 samples, one for each ceiling bar |
+| `chop_room` | haze, house (the work lights) |
+| `chop_clock` | seconds, beats |
+
+### From cue to light
+
+1. **Show clock.** `speed_clock` counts the seconds. Everything else follows from that time, so the same time always gives the same picture.
+2. **Cue sheet.** `table_cues` says what each group does and when. A few DATs replace its names with row numbers, because CHOPs only hold numbers.
+3. **Which rows play.** For each group: the row that plays now, and the one before it for the crossfade.
+4. **Hits.** `table_hits` holds the drum hits, bass steps and notes. Each kind fades out with its own time from `table_kinds`.
+5. **Lights.** The `fixtures` component turns this into 52 heads and 9 bars.
+6. **Glass.** `glsl_glass` draws the picture. Its uniforms come straight from CHOPs.
+
+### How a look works
+
+Inside `fixtures`, the network makes a set of signals for every light, such as `pan_side`, `tilt_swing` or `dim_snare_even`. `table_looks` has one row for each look and one column for each signal. Every signal is multiplied by the number in its column, and the results are added up.
+
+So a look is a row of numbers. To make one, copy a row of `table_looks`, give it a new name, change the numbers, and use the name in `table_cues`. No code is needed. The glass scenes are different: they are part of the shader `glsl_glass_pixel`.
+
+### Tables
+
+| Table | Content |
+|---|---|
+| `table_cues` | The cue sheet |
+| `table_hits`, `table_kinds` | The hits, and how long each kind glows |
+| `table_palette` | The colours, by name |
+| `table_groups`, `table_panes` | The groups of lights, and the place of each pane |
+| `fixtures/table_looks` | The looks |
+| `fixtures/table_fixtures` | The place of each light |
+
+### Parameters
+
+| Parameter | What it does |
+|---|---|
+| **Play**, **Speed**, **Loop** | Run the clock, change its speed, start again at the end |
+| **Reset**, **Next Cue** | Go to the start, or to the next cue |
+| **Position (s)**, **Go to Position** | Jump to a time |
+| **Trim (s)** | Shift the lights against a sound that plays somewhere else. Positive makes them earlier. |
+| **Program** (`Cue`) | 0 the show, 1 one fixture of each kind at a time, 2 everything in white with the work lights on, 3 black |
+| **Master**, **Solo glass / heads / bars** | Dim everything, or show only some groups |
+| **Fast Flashes** | Play every hit of the drum fills. See the warning in the [score](beam-foundry/score.md#change-the-show). |
