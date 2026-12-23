@@ -21,6 +21,8 @@ The files are in `Content/TouchEngineSample/ToxAssets`. They were saved with Tou
 
 Drag a `.tox` into TouchDesigner and go inside it. It runs without Unreal: inputs have a stand-in value until something is connected.
 
+To see the samples side by side, open `TouchDesigner/workspace.toe`. It links to the `.tox` files, except the one of The Beam Foundry.
+
 After a change, save the component over the same file. In Unreal, press **Reset** on the bench to load it again. If you added or renamed an input, output or parameter, also reload the `.tox` in the TouchEngine component's Details panel.
 
 ## How the networks are built
@@ -29,7 +31,7 @@ After a change, save the component over the same file. In Unreal, press **Reset*
 - **Inputs** start with `in_`, **outputs** with `out_`. Blueprints use these names. The Beam Foundry is the exception: its outputs start with `top_` and `chop_`.
 - **Boxes** group the operators by task, with a title and a short explanation. Every operator also has a comment.
 - **Docked DATs**: a DAT that belongs to one operator, such as a shader or a callback, is docked under it. The shader of `glsl_dial` is `glsl_dial_pixel`.
-- **CHOP networks, not Script CHOPs**: you can follow every value from operator to operator. Python callbacks only run when something happens, such as a pulse. The exceptions are benches 01 and 27, where the point is to slow down or break a frame, and The Beam Foundry.
+- **CHOP networks, not Script CHOPs**: you can follow every value from operator to operator. Python callbacks only run when something happens, such as a pulse. The exceptions are benches 01 and 27, where the point is to slow down or break a frame.
 - **Parameters** have help text: hold the pointer over one to read it. The **About** page of the component has a **Help** button that opens the documentation.
 
 ## Components and parameters
@@ -153,14 +155,14 @@ Bench 16.
 
 | | |
 |---|---|
-| Parameters | `Resolution` (integer, samples in the path), `Generate` (pulse) |
+| Parameters | `Resolution` (integer, samples in the path, 100 to 10,000), `Generate` (pulse) |
 | Outputs | `out_path` (tx, ty, tz, all samples), `out_position` (tx, ty, tz, 1 sample) |
 
 Three patterns make the path. `out_position` travels along it in 20 seconds.
 
 ### UESample_CHOP_07_RGBLight
 
-Bench 17. Input `in_brightness`, parameter `Period`, output `out_rgb` (r, g, b). A slow noise makes the colour, and `math_brightness` multiplies it by the input.
+Bench 17. Input `in_brightness`, parameter `Period`, output `out_rgb` (r, g, b, 1 sample). A slow noise makes the colour, and `math_brightness` multiplies it by the input.
 
 ## DATs
 
@@ -195,11 +197,11 @@ Bench 21.
 | Parameters | `File`, `Play`, `Loop` (toggle), `Speed`, `Position` (float), `Seek` (pulse) |
 | Outputs | `out_movie` (TOP), `out_state` (CHOP: seconds, length, playing, loop, width, height) |
 
-The movie never runs by itself. `speed_playhead` counts the seconds, and the movie shows the frame at that time. That is why pausing, seeking and changing speed are all exact.
+The movie never runs by itself. `speed_playhead` counts the seconds, and the movie shows the frame at that time. That is why pausing, seeking and changing speed are all exact. Until `File` is set, a picture from the TouchDesigner installation stands in.
 
 ### UESample_Mixed_04_PointGenerator
 
-Bench 22. Parameters `Count`, `Seed` and `Speed`. Output `out_points` (tx, ty, level; one sample for each light).
+Bench 22. Parameters `Count`, `Seed` and `Speed`. Output `out_points` (tx, ty, level; one sample for each light). `speed_time` turns `Speed` into a running time, so a new speed never makes the lights jump.
 
 ### UESample_Mixed_05_SpringData
 
@@ -231,7 +233,7 @@ Bench 25. `glsl_positions` holds 64 x 64 points of a rising plume. Parameters `N
 
 ### UESample_Niagara_03_Spout
 
-No bench. Receives a position texture over Spout from another TouchDesigner process on the same computer, and returns it as `out_positions`. Start `SpoutToNiagaraPlayground.toe` first.
+No bench. Receives a position texture over Spout from another TouchDesigner process on the same computer, and returns it as `out_positions`. Start `TouchDesigner/SpoutToNiagaraPlayground.toe` first.
 
 ## Sync and nDisplay
 
@@ -241,8 +243,72 @@ Bench 26. `in_frame` carries Unreal's frame number. `glsl_dial` draws it (`out_d
 
 ### UESample_Other_nDisplay
 
-No bench. Each node renders its own part of a picture (`Cropleft`, `Cropright`) at the `Time` that Unreal sends. A split or late node shows as a break in the picture. Input `in_position`, outputs `out_image` and `out_state`.
+No bench. Each node renders its own part of a picture (`Cropleft`, `Cropright`, from 0 to 1) at the `Time` that Unreal sends. `Resolution` is the size of the full picture. A split or late node shows as a break in the picture. Input `in_position`, outputs `out_image` and `out_state` (CHOP, the values the node used).
+
+`TouchDesigner/workspaceEngine.toe` tests it without Unreal: two Engine COMPs each play one half of the picture.
 
 ## The Beam Foundry
 
-`UESample_Show_BeamFoundry.tox` holds the whole light show. Its outputs are listed on the [samples page](samples.md#the-beam-foundry).
+`UESample_Show_BeamFoundry.tox` holds the whole light show. The [score](beam-foundry/score.md) describes the cues; this section describes the network.
+
+| Output | Content |
+|---|---|
+| `top_glass` | 1120 x 800, 16-bit float: the picture across all 40 panes |
+| `top_bars` | 128 x 9, 16-bit float: the light along each ceiling bar, from the stage to the back of the hall |
+| `top_panes` | 40 x 1, 32-bit float: one pixel for each pane, added over the picture. Only programs 1 and 2 use it. |
+| `chop_heads` | r, g, b, dimmer (0 to 1, a flash goes up to 2), pan, tilt, zoom; 52 samples, one for each head |
+| `chop_bars` | r, g, b, dimmer (the light a bar gives to the room), drop (cm below the place where the bar hangs when it is raised); 9 samples, one for each ceiling bar |
+| `chop_windows` | r, g, b; 3 samples: the average colour of the left, middle and right part of the picture. It drives the light that falls through each window. |
+| `chop_room` | haze, house (the work lights) |
+| `chop_clock` | seconds, beats, phase (0 to 1 over the whole show). The crowd sways with the phase. |
+
+### From cue to light
+
+1. **Show clock.** `speed_clock` counts the seconds. Everything else follows from that time, so the same time always gives the same picture.
+2. **Cue sheet.** `table_cues` says what each group does and when. A few DATs replace its names with row numbers, because CHOPs only hold numbers.
+3. **Which rows play.** For each group: the row that plays now, and the one before it for the crossfade.
+4. **Hits.** `table_hits` holds the drum hits, bass steps and notes. Each kind fades out with its own time from `table_kinds`.
+5. **Lights.** The `fixtures` component turns this into 52 heads and 9 bars.
+6. **Glass.** `glsl_glass` draws the picture. Its uniforms come straight from CHOPs.
+7. **Waves.** A drum hit crosses the glass, reaches the lamps, then runs along the ceiling. `glsl_waves` holds that one rule. `glsl_glass`, `glsl_lamps` and `glsl_bars` all share it, so the whole room moves as one. `glsl_flash` does the same for the flashes.
+8. **Moves.** A real head needs time to turn, so light and movement are separate. Each group has two more rows playing: the position it goes to, and the one it comes from. A dark head leaves before its cue.
+
+### How a look works
+
+Inside `fixtures`, the network makes a set of signals for every light, such as `pan_side`, `tilt_swing` or `dim_snare`. `table_looks` has one row for each look and one column for each signal. Every signal is multiplied by the number in its column, and the results are added up.
+
+So a look is a row of numbers. To make one, copy a row of `table_looks`, give it a new name, change the numbers, and use the name in `table_cues`. No code is needed. Add the row at the end of the table: the shaders know the glass scenes and the flash patterns by their row number (1 to 14).
+
+The glass scenes are different: they are functions in `glsl_glass_main`.
+
+To keep red beams red, avoid two things. The `hot_` columns mix a colour with white, which turns red into pink: keep them near 0 in a red look. A fade between red and blue is pink as well: set `fade` to 0 in `table_cues`, so that the colour changes on the beat.
+
+`blink` works for the lamps only: at 1, every lamp of the look twinkles at random. It is dim, lights up on a sixteenth note, and fades over the next two.
+
+The circles are looks too. Every beam goes through a ring in front of the windows: `ring` is its radius in cm, and `twist` is how far around the ring each beam is turned. 0 makes a tunnel, 0.25 weaves a circle, and 0.5 sends every beam through one point, a star. `two_rings` gives each side of the room its own ring.
+
+### Tables
+
+| Table | Content |
+|---|---|
+| `table_cues` | The cue sheet |
+| `table_hits`, `table_kinds` | The hits, and how long each kind glows |
+| `table_palette` | The colours, by name |
+| `table_groups` | The groups of the cue sheet |
+| `table_panes` | The place and size of each pane, for the flashes |
+| `fixtures/table_looks` | The looks |
+| `fixtures/table_fixtures` | The place of each light |
+
+### Parameters
+
+| Parameter | What it does |
+|---|---|
+| **Play**, **Speed**, **Loop** | Run the clock, change its speed, start again at the end |
+| **Reset**, **Next Cue** | Go to the start, or to the next cue |
+| **Position (s)**, **Go to Position** | Jump to a time |
+| **Trim (s)** | Shift the lights against a sound that plays somewhere else. Positive makes them earlier. |
+| **Program** (`Cue`) | 0 the show, 1 one fixture of each kind at a time, 2 everything in white with the work lights on, 3 black |
+| **Master**, **Solo glass / heads / bars** | Dim everything, or show only some groups |
+| **Flashes** | How strong and how many flashes chase over the panes, the lamps and the ceiling bars: 0 is off, 1 is the cue sheet, 2 is the most. The `flash` rows of `table_cues` choose the pattern. |
+| **Fast Flashes** | The lights go dark between the hits of a drum fill. See the warning in the [score](beam-foundry/score.md#change-the-show). |
+| **Glass Resolution** | 1 draws the glass at 1120 x 800, 2 and 3 at two and three times that size. Use more for films. |

@@ -83,3 +83,12 @@ DerivedDataCache/*
 *.code-workspace
 *.vs
 *.dmp
+
+# Reference recordings stay local
+*.wav
+*.mp3
+*.flac
+*.aif
+*.aiff
+*.m4a
+*.ogg

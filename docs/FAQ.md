@@ -66,7 +66,9 @@ The scan comes from the samples folder of the TouchDesigner installation. Check 
 
 ### The log says a cook timed out when a sample starts
 
-That's normal if it happens once: the first frame of a `.tox` takes the longest. If it repeats, raise **Cook Timeout** in the TouchEngine component.
+It does no harm if it happens once, right after the `.tox` has loaded: the first cook takes the longest. Newer versions of the plugin give that cook more time (**First Cook Timeout**, 5 seconds), so update and rebuild the plugin if you see it on every sample.
+
+If it repeats while a sample runs, raise **Cook Timeout** in the TouchEngine component.
 
 ### I see several TouchEngine.exe processes in the Task Manager
 
@@ -78,10 +80,10 @@ If Unreal crashes, some TouchEngine processes can be left running. End them from
 
 ### My packaged project has no `.tox` files
 
-The `.tox` files aren't Unreal assets, so they must be listed in **Project Settings > Packaging > Additional Non-Asset Directories to Copy**. The sample project already lists `TouchEngineSample/ToxAssets`. If you copy samples into your own project, add your `.tox` folder there too.
+The `.tox` files aren't Unreal assets, so they must be listed in **Project Settings > Packaging > Additional Non-Asset Directories to Copy**. The sample project already lists `TouchEngineSample/ToxAssets`. If you copy samples into your own project, add your `.tox` folder there too. The screenshot shows another project, with a folder named `TDToxFiles`.
 
 ![Additional Non-Asset Directories To Copy](assets/additional_non_assets_dir.png?raw=true "Additional Non-Asset Directories To Copy")
 
 ### Packaging the samples takes a long time
 
-Uncheck the shader formats the samples don't use. See [Package the project](getting-started.md#package-the-project).
+Most of the time goes into compiling shaders, and the next build is faster. The project already leaves out the shader formats it doesn't need. In your own project, uncheck them too: see [Package the project](getting-started.md#package-the-project).

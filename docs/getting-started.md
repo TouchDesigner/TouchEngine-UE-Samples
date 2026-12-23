@@ -53,9 +53,17 @@ Use this if you want to debug, or if Option A fails and you want to see the buil
 The project has a small C++ module of its own, so Unreal builds that part on first launch (see Option A), but the plugin itself comes prebuilt.
 
 1. Download the latest `TouchEngine-UE_<version>.zip` for your engine version from the [plugin's Releases page](https://github.com/TouchDesigner/TouchEngine-UE/releases).
-2. Delete the contents of `Plugins/TouchEngine`, then unzip the archive into `Plugins`. The result must be `Plugins/TouchEngine/TouchEngine.uplugin`, with a structure similar to this screenshot:
+2. Delete the contents of `Plugins/TouchEngine`, then unzip the archive into `Plugins`. The result must look like this:
 
-   ![Plugin folder structure](assets/ueSamples03.png?raw=true "Plugin folder structure")
+   ```
+   Plugins/
+     TouchEngine/
+       Binaries/
+       Intermediate/
+       Resources/
+       Source/
+       TouchEngine.uplugin
+   ```
 
 3. Open `TouchEngineUESamp.uproject` in Unreal Engine 5.9.
 
@@ -74,10 +82,8 @@ The second command moves the plugin to the version the samples expect. If you bu
 
 ## Package the project
 
-Before packaging, follow the plugin's [packaging checklist](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/packaging.md). This project already lists its `.tox` folder, which also holds the movie clips, in **Additional Non-Asset Directories to Copy**.
+Before packaging, follow the plugin's [packaging checklist](https://github.com/TouchDesigner/TouchEngine-UE/blob/UE5.9-Release/docs/packaging.md). This project already lists its `.tox` folder, which also holds the movie clips, in **Additional Non-Asset Directories to Copy**. Unreal copies everything in that folder, so keep your TouchDesigner projects (`.toe`) somewhere else. Here they are in the `TouchDesigner` folder.
 
-To package faster, uncheck the shader formats the samples don't use, in **Project Settings > Platforms > Windows**:
+The project only compiles shaders for DirectX 12 (SM5), which keeps packaging short. TouchEngine needs DirectX 12, so leave `D3D11 Targeted Shader Formats` and `Vulkan Targeted Shader Formats` unchecked in **Project Settings > Platforms > Windows**. If you copy samples into your own project, uncheck them there too.
 
-- `D3D11 Targeted Shader Formats`
-- `Vulkan Targeted Shader Formats (SM5)`
-- `Vulkan Targeted Shader Formats (SM6)`
+Nanite and virtual shadow maps need SM6, so they are off here. The gallery is made of simple shapes and doesn't need them. If your own project uses them, check SM6 under **D3D12 Targeted Shader Formats**.

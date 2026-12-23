@@ -19,7 +19,7 @@ Press Play, then:
 
 | Key | Action |
 |---|---|
-| W A S D, mouse | Walk and look |
+| W A S D or arrow keys, mouse | Walk and look |
 | Shift | Sprint |
 | Space | Jump |
 | E or left click | Use the control you are looking at. Hold it to drag a slider or a pad. |
@@ -48,6 +48,7 @@ Nothing loads until you press Start. The first load takes a few seconds.
 | `.tox` files | `Content/TouchEngineSample/ToxAssets` |
 | Sample Blueprints | `Content/TouchEngineSample/Blueprints` |
 | Level, benches, materials and the show | `Content/TouchEngineSamples` |
+| TouchDesigner projects (`.toe`) | `TouchDesigner` |
 
 > ⚠️ The two folders have similar names: `TouchEngineSample` holds the samples, `TouchEngineSamples` holds the gallery around them.
 
@@ -71,29 +72,29 @@ The inputs and outputs of the `.tox` files start with `in_` and `out_`. The Blue
 | 02 | [Cook modes](#02---cook-modes) | Components 02 · Sync Modes |
 | 03 | [Focus a beam](#03---focus-a-beam) | Parameters 01 · Simple Get / Set |
 | 04 | [Build a cue](#04---build-a-cue) | Parameters 02 · All supported types |
-| 05 | [Trace a cue](#05---trace-a-cue) | Parameters 02b · CHOP / DAT outputs |
+| 05 | [Trace a cue](#05---trace-a-cue) | Parameters 02B · CHOP and DAT outputs |
 | 06 | [Texture passthrough](#06---texture-passthrough) | TOPs 01 · Texture Passthrough |
 | 07 | [One texture, many panels](#07---one-texture-many-panels) | TOPs 02 · Simple Texture |
-| 08 | [Light in 16-bit](#08---light-in-16-bit) | TOPs 02b · Simple Texture, 16-bit |
+| 08 | [Light in 16-bit](#08---light-in-16-bit) | TOPs 02B · Simple Texture, 16-bit |
 | 09 | [Live camera return](#09---live-camera-return) | TOPs 03 · Render Target |
 | 10 | [Compare color spaces](#10---compare-color-spaces) | TOPs 04 · sRGB / RGB Compare |
 | 11 | [A wave of light](#11---a-wave-of-light) | CHOPs 01 · Read from CHOPs |
 | 12 | [Follow the performer](#12---follow-the-performer) | CHOPs 02 · Write to CHOPs |
 | 13 | [Shape the wave](#13---shape-the-wave) | CHOPs 03 · CHOP Soup |
 | 14 | [1,024 channels](#14---1024-channels) | CHOPs 04 · Single Sample Channels |
-| 15 | [Scatter 100 lights](#15---scatter-100-lights) | CHOPs 05 · Pulse Generate Random Positions |
-| 16 | [Generate a camera path](#16---generate-a-camera-path) | CHOPs 06 · Pulse Generate Random Path |
+| 15 | [Scatter 100 lights](#15---scatter-100-lights) | CHOPs 05 · Random Positions |
+| 16 | [Generate a camera path](#16---generate-a-camera-path) | CHOPs 06 · Random Path |
 | 17 | [Drive an RGB light](#17---drive-an-rgb-light) | CHOPs 07 · Channel to Light |
 | 18 | [Live leaderboard](#18---live-leaderboard) | DATs 01 · Scoring Setup |
 | 19 | [Blend two textures](#19---blend-two-textures) | Mixed 01 · Blend Cube Texture |
-| 20 | [Fit before blending](#20---fit-before-blending) | Mixed 01b · Blend Cube Texture with Fit |
+| 20 | [Fit before blending](#20---fit-before-blending) | Mixed 01B · Blend with Fit |
 | 21 | [Play a movie](#21---play-a-movie) | Mixed 02 · Movie Player |
 | 22 | [Seed a light field](#22---seed-a-light-field) | Mixed 04 · Point Generator |
 | 23 | [Trigger a spring](#23---trigger-a-spring) | Mixed 05 · Spring |
 | 24 | [Render a point cloud](#24---render-a-point-cloud) | Niagara 01 · Point cloud |
 | 25 | [Sculpt with noise](#25---sculpt-with-noise) | Niagara 02 · Noise TOP particles |
 | 26 | [Match the frames](#26---match-the-frames) | Sync 01 · Frame sync |
-| 27 | [Recover from an error](#27---recover-from-an-error) | Mixed 06 · Erroring Tox |
+| 27 | [Recover from an error](#27---recover-from-an-error) | Mixed 06 · Erroring .tox (extra) |
 
 ### Components
 
@@ -151,7 +152,7 @@ One parameter of every supported type, on the `.tox`'s "All types" page, each se
 
 #### 05 - Trace a cue
 
-*Parameters 02b · CHOP / DAT outputs*
+*Parameters 02B · CHOP and DAT outputs*
 
 The same `.tox`, read the other way: the parameters come back as CHOP channels and as cells of a DAT.
 
@@ -191,7 +192,7 @@ One TouchDesigner texture spread over seven separate fins.
 
 #### 08 - Light in 16-bit
 
-*TOPs 02b · Simple Texture, 16-bit*
+*TOPs 02B · Simple Texture, 16-bit*
 
 The same dark gradient twice: in 16-bit float and in 8-bit.
 
@@ -238,7 +239,7 @@ Reads a CHOP with three channels (`pan`, `tilt`, `dim`) of five samples. Sample 
 ![A wave of light](assets/samples/bench_11.jpg)
 
 - **Try:** Press **SOLO** to step through the heads and see the sample each one uses.
-- **Look at:** **Inspect** also shows the simpler layouts: several channels of one sample, and one channel of several samples. **Read Sample** in `BP_TE_Base` reads a value safely while a CHOP is still empty.
+- **Look at:** **Inspect** also shows the three other outputs: one channel of one sample, one channel of 600 samples, and three channels of 240 samples. **Read Sample** in `BP_TE_Base` reads a value safely while a CHOP is still empty.
 - **Files:** `BP_UESample_CHOP_01_Read`, `UESample_CHOP_01_Read.tox`
 
 #### 12 - Follow the performer
@@ -279,7 +280,7 @@ Two single values go in, and one channel of twelve samples comes back to set the
 
 #### 15 - Scatter 100 lights
 
-*CHOPs 05 · Pulse Generate Random Positions*
+*CHOPs 05 · Random Positions*
 
 Three channels (`tx`, `ty`, `tz`) of 100 samples place 100 cubes.
 
@@ -291,7 +292,7 @@ Three channels (`tx`, `ty`, `tz`) of 100 samples place 100 cubes.
 
 #### 16 - Generate a camera path
 
-*CHOPs 06 · Pulse Generate Random Path*
+*CHOPs 06 · Random Path*
 
 The `.tox` makes a path. Unreal draws it as beads and moves a chrome sphere along it.
 
@@ -347,7 +348,7 @@ Two textures and a **Blend** parameter go in, one blended texture comes back.
 
 #### 20 - Fit before blending
 
-*Mixed 01b · Blend Cube Texture with Fit*
+*Mixed 01B · Blend with Fit*
 
 The same Blueprint with pictures of different sizes.
 
@@ -441,7 +442,7 @@ This bench is in the Mixed wing.
 
 #### 27 - Recover from an error
 
-*Mixed 06 · Erroring Tox*
+*Mixed 06 · Erroring .tox (extra)*
 
 A `.tox` that breaks on purpose, and a board that shows how the Blueprint notices.
 
@@ -457,37 +458,61 @@ The large hall next to the lobby shows a complete use of the plugin: one `.tox` 
 
 ![The Beam Foundry](assets/samples/show_beams.jpg)
 
-`UESample_Show_BeamFoundry.tox` sends the light levels, colours and angles for:
+`UESample_Show_BeamFoundry.tox` plays a 65-second cue sheet and sends:
 
-- 40 panes of glass
-- 52 moving heads
-- 9 ceiling bars
+| Output | Drives |
+|---|---|
+| `top_glass` | The picture across all 40 panes of glass |
+| `top_bars` | The light along the 9 ceiling bars, one row each |
+| `top_panes` | Single panes, one pixel each. Only the test programs use it. |
+| `chop_heads` | 52 moving heads: colour, level, pan, tilt and zoom |
+| `chop_bars` | 9 ceiling bars: the light they give to the room, and their height |
+| `chop_windows` | The light that falls through the three windows |
+| `chop_room` | The haze in the beams and the work lights |
+| `chop_clock` | The time of the show. The crowd sways with it. |
 
 Use the pedestal in the middle of the hall:
 
 | Control | What it does |
 |---|---|
 | Start / stop | Loads or unloads the show. |
-| Next cue | Goes to the next of three cues: the show itself (a 40-second loop), a chase that lights one fixture of each kind at a time, and a still look. |
+| Next cue | Jumps to the next cue of the sheet. |
 | Master | Dims everything: 100, 75, 50, then 25%. |
 | Solo | Shows only the glass, the heads or the bars. You can combine them. |
 
-![The glass at the start of the show](assets/samples/show_glass.jpg)
+![The warm light floods the glass](assets/samples/show_glass.jpg)
 
-The Blueprints are in `Content/TouchEngineSamples/Show/BeamFoundry`. `BP_Show_BeamFoundry` loads the `.tox` and passes its outputs to the lights, and `BP_ShowPedestal` is the control panel. Each control sets one custom parameter of the `.tox` (**Cue**, **Master** and the three solos), so you can test the show in TouchDesigner without Unreal.
+Each control sets one custom parameter of the `.tox`, so you can run and edit the whole show in TouchDesigner without Unreal. The [score](beam-foundry/score.md) lists every cue and explains how to change them.
+
+The **Program** parameter also has a wiring test that lights one fixture of each kind at a time.
+
+The **Flashes** parameter sets how many panes, lamps and pieces of the ceiling bars flash: 0 is none, 1 is the normal show, 2 is the most.
+
+> ⚠️ The show has flashing lights. Single panes and lamps flash up to eight times a second. Large parts of the picture flash at most 2.5 times a second, and at most three times a second with **Flashes** at 2. **Fast Flashes** goes beyond that.
+
+The Blueprints are in `Content/TouchEngineSamples/Show/BeamFoundry`:
+
+| Blueprint | What it is |
+|---|---|
+| `BP_Show_BeamFoundry` | Loads the `.tox` and passes its outputs to everything else |
+| `BP_MovingHead`, `BP_LedBar` | The lights |
+| `BP_ShowCrowd` | The performer and 98 people, as instances of 14 meshes. The material makes them sway a little. |
+| `BP_ShowPedestal` | The control panel |
+
+The lamps were modelled for this project. The people are made from [MakeHuman](http://www.makehumancommunity.org/) meshes, clothes and hair (CC0).
 
 ## Settings shared by the samples
 
 - **Input Buffer Limit** is 1 in every sample. The plugin's default is 10. In **Independent** mode, a long queue makes the result late: when Unreal is as fast as TouchEngine, the queue stays full and the picture arrives several frames after the input. With 1, TouchEngine always works on the newest input. Keep a longer queue if every input must be processed.
 - **TE Frame Rate** is 60, except for the synchronized components of benches 02 and 26, where it is 240.
-- **Cook timed-out** can appear once in the log when a `.tox` starts, because the first frame takes the longest.
+- **Cook timed-out** can appear once in the log when a `.tox` starts. It does no harm. See the [FAQ](FAQ.md#the-log-says-a-cook-timed-out-when-a-sample-starts).
 
 ## Files without a bench
 
 | File | Notes |
 |---|---|
-| `UESample_Niagara_03_Spout.tox`, `SpoutToNiagaraPlayground.toe` | A Spout to Niagara experiment. |
-| `UESample_Other_nDisplay.tox` | For nDisplay setups. |
+| `UESample_Niagara_03_Spout.tox`, `TouchDesigner/SpoutToNiagaraPlayground.toe` | A Spout to Niagara experiment. |
+| `UESample_Other_nDisplay.tox`, `TouchDesigner/workspaceEngine.toe` | For nDisplay setups. The `.toe` plays both halves of the picture side by side with Engine COMPs, without Unreal. |
 | `NS_TouchEngineNiagara`, `NS_TouchEngineNiagaraPassThrough` | The earlier Niagara systems: one particle per pixel of a position texture. `NS_ScanCloud` and `NS_TexturePoints` are the versions the benches use. |
 
 > 💡 If something isn't clear, ask on the [TouchDesigner forum](https://forum.derivative.ca/) so the answer helps everyone.
