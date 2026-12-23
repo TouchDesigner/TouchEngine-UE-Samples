@@ -44,7 +44,7 @@ Then rebuild:
 
 ### I had my own changes in the old sample level
 
-The gallery replaces the first-person level, its character, and the buttons you had to shoot. They are still in the repository's history, for example in the UE5.7 branch. The `.tox` files and sample Blueprints kept their names, but most of their inputs, outputs and parameters are new.
+The gallery replaces the first-person level, its character, and the buttons you had to shoot. They are still in the repository's history, for example in the UE5.7 branch. Almost all `.tox` files and sample Blueprints kept their file names, but most of their inputs, outputs and parameters are new.
 
 ## Running the samples
 
@@ -66,7 +66,7 @@ The scan comes from the samples folder of the TouchDesigner installation. Check 
 
 ### The log says a cook timed out when a sample starts
 
-It does no harm if it happens once, right after the `.tox` has loaded: the first cook takes the longest. Newer versions of the plugin give that cook more time (**First Cook Timeout**, 5 seconds), so update and rebuild the plugin if you see it on every sample.
+It does no harm if it happens once, right after the `.tox` has loaded: the first cook takes the longest. Since version 1.9.1, the plugin gives that cook more time (**First Cook Timeout**, 5 seconds). If you see the message on every sample, update the plugin.
 
 If it repeats while a sample runs, raise **Cook Timeout** in the TouchEngine component.
 
